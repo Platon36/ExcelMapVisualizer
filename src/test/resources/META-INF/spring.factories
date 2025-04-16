@@ -1,0 +1,2 @@
+org.springframework.test.context.ContextCustomizerFactory = ru.vistar.demo.\
+    customers.config.SqlTestContainersSpringContextCustomizerFactory
