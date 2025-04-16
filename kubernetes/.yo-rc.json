@@ -1,0 +1,21 @@
+{
+  "generator-jhipster": {
+    "appsFolders": [],
+    "clusteredDbApps": [],
+    "dbRandomPassword": "d851baa1c1ab063d4836daf0e50aec3faf305a4060e341c5f19f99f5c59b",
+    "deploymentType": "kubernetes",
+    "directoryPath": "../",
+    "dockerPushCommand": "docker push",
+    "dockerRepositoryName": "repo.lab.vistar.su",
+    "ingressDomain": "",
+    "istio": false,
+    "jhipsterVersion": "8.7.1",
+    "jwtSecretKey": "Zjk4YjI2Njc3YzllY2EyZmFlYjExNmFlMjU1MGZhZGNiZDQ4ZTliMzkxMTliMDI2MDBhZDMzZGQ5YTEwZDQyN2VhMzcyYTFhNzYxMTM1NzkyZmY0ZjA4MGJhZjFkNGU5YzEzYQ==",
+    "kubernetesNamespace": "default",
+    "kubernetesServiceType": "LoadBalancer",
+    "kubernetesStorageClassName": "",
+    "kubernetesUseDynamicStorage": false,
+    "monitoring": "no",
+    "serviceDiscoveryType": "consul"
+  }
+}

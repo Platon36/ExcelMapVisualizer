@@ -1,0 +1,66 @@
+application {
+  config {
+    baseName customers
+    applicationType monolith
+    authenticationType jwt
+    buildTool maven
+    cacheProvider ehcache
+    clientFramework react
+    clientPackageManager npm
+    clientTheme litera
+    clientThemeVariant primary
+    databaseType sql
+    devDatabaseType postgresql
+    dtoSuffix DTO
+    enableHibernateCache true
+    enableTranslation true
+    jhiPrefix jhp
+    languages [en]
+    messageBroker kafka
+    nativeLanguage en
+    packageName ru.vistar.demo.customers
+    prodDatabaseType postgresql
+    reactive false
+    searchEngine false
+    serverPort 8080
+    skipClient true
+    skipServer false
+    skipUserManagement false
+    websocket spring-websocket
+    testFrameworks [cypress]
+  }
+  entities *
+}
+
+deployment {
+  deploymentType kubernetes
+  dockerRepositoryName "repo.lab.vistar.su"
+}
+
+
+enum Sex {
+    FEMALE,
+    MALE
+}
+
+entity Customers {
+  @id customerId Long unique
+  
+  firstName String required maxlength(64)
+  lastName String required maxlength(64)
+  middleName String required maxlength(64)
+  sex Sex required
+  birthday Instant required
+  /** дата и время создания записи */
+  createTime ZonedDateTime required
+  /** дата и время обновления записи */
+  lastUpdateTime ZonedDateTime required
+}
+
+service * with serviceImpl
+dto * with mapstruct
+
+filter *
+paginate * with pagination
+
+
