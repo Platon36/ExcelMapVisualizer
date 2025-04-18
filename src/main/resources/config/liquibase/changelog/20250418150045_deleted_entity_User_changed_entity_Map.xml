@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+                        http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd">
+
+   <changeSet id="20250418150045" author="Platon Semenov">
+        <!-- удаляем существующий foreign key -->
+        <dropForeignKeyConstraint baseTableName="map" constraintName="fk_map_user"/>
+
+        <!-- Добавляем новый foreign key на jhp_user -->
+        <addForeignKeyConstraint
+            baseTableName="map"
+            baseColumnNames="user_id"
+            referencedTableName="jhp_user"
+            referencedColumnNames="id"
+            constraintName="fk_map_jhp_user"/>
+
+        <!-- Удаляем таблицу user -->
+        <dropTable tableName="user"/>
+    </changeSet>
+
+</databaseChangeLog>
