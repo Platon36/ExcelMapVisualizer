@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+  xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+  xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+                        http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd">
+
+  <!-- Changeset: Создание таблицы MapLink -->
+  <changeSet id="20250418160000" author="Daniel">
+    <createTable tableName="map_link">
+      <column name="id" type="BIGINT" autoIncrement="true">
+        <constraints primaryKey="true" nullable="false"/>
+      </column>
+      <column name="map_id" type="BIGINT">
+        <constraints nullable="false"/>
+      </column>
+      <column name="short_url" type="VARCHAR(255)">
+        <constraints nullable="false" unique="true"/>
+      </column>
+      <column name="created_at" type="TIMESTAMP" defaultValueComputed="CURRENT_TIMESTAMP"/>
+      <column name="is_public" type="BOOLEAN" defaultValue="false"/>
+      <column name="modifiedDate" type="TIMESTAMP"/>
+    </createTable>
+
+    <!-- Добавление внешнего ключа для связи с таблицей map -->
+    <addForeignKeyConstraint
+      baseTableName="map_link"
+      baseColumnNames="map_id"
+      referencedTableName="map"
+      referencedColumnNames="map_id"
+      constraintName="fk_map_link_map"/>
+  </changeSet>
+
+</databaseChangeLog>
