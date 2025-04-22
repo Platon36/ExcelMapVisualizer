@@ -18,6 +18,7 @@
     <include file="config/liquibase/changelog/20250418150045_deleted_entity_User_changed_entity_Map.xml" relativeToChangelogFile="false"/>
     <include file="config/liquibase/changelog/20250418154625_changed_entity_Map.xml" relativeToChangelogFile="false"/>
     <include file="config/liquibase/changelog/20250418160000_added_entity_MapLink.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20250422134355_changed_map_entity.xml" relativeToChangelogFile="false"/>
   <!-- jhipster-needle-liquibase-add-changelog - JHipster will add liquibase changelogs here -->
     <!-- jhipster-needle-liquibase-add-constraints-changelog - JHipster will add liquibase constraints changelogs here -->
     <!-- jhipster-needle-liquibase-add-incremental-changelog - JHipster will add incremental liquibase changelogs here -->

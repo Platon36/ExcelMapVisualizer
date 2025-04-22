@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+  xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+  xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+                        http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd">
+
+  <changeSet id="20250422134355" author="Platon Semenov">
+    <preConditions>
+      <tableExists tableName="map"/>
+      <columnExists tableName="map" columnName="createdDate"/>
+      <columnExists tableName="map" columnName="modifiedDate"/>
+    </preConditions>
+
+    <renameColumn
+      tableName="map"
+      oldColumnName="createdDate"
+      newColumnName="created_date"
+      columnDataType="TIMESTAMP WITHOUT TIME ZONE"/>
+
+    <renameColumn
+      tableName="map"
+      oldColumnName="modifiedDate"
+      newColumnName="modified_date"
+      columnDataType="TIMESTAMP WITHOUT TIME ZONE"/>
+
+    <comment>Переименование столбцов дат в snake_case для согласованности</comment>
+  </changeSet>
+
+</databaseChangeLog>
