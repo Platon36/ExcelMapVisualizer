@@ -1,4 +1,4 @@
-package ru.vistar.demo.customers.mapper;
+package ru.vistar.demo.customers.service.mapper;
 
 import ru.vistar.demo.customers.domain.Map;
 import ru.vistar.demo.customers.dto.MapRequestDTO;
