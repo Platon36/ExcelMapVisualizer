@@ -33,7 +33,7 @@ public class MapLinkController {
 
         // Создание новой ссылки
         MapLink mapLink = MapLinkMapper.toEntity(mapLinkDTO);
-        mapLink.setMap(mapOptional.get());
+        mapLink.setMap(mapOptional.orElseThrow());
         mapLink = mapLinkRepository.save(mapLink);
 
         return ResponseEntity.ok(MapLinkMapper.toDTO(mapLink));

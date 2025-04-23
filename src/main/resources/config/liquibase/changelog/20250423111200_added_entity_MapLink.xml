@@ -7,7 +7,7 @@
                         http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd">
 
   <!-- Changeset: Создание таблицы map_link с исправленным именем столбца -->
-  <changeSet id="20250418160000" author="Daniel">
+  <changeSet id="20250423111200" author="Daniel">
     <createTable tableName="map_link">
       <column name="id" type="BIGINT" autoIncrement="true">
         <constraints primaryKey="true" nullable="false"/>
@@ -31,11 +31,6 @@
       referencedTableName="map"
       referencedColumnNames="map_id"
       constraintName="fk_map_link_map"/>
-  </changeSet>
-
-  <!-- Changeset: Удаление старого столбца modifiedDate -->
-  <changeSet id="20250418170000" author="Daniel">
-    <dropColumn tableName="map_link" columnName="modifiedDate"/>
   </changeSet>
 
 </databaseChangeLog>

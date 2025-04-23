@@ -7,7 +7,7 @@
                         http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd">
 
   <changeSet id="20250422134355" author="Platon Semenov">
-    <preConditions>
+    <preConditions onFail="MARK_RAN">
       <tableExists tableName="map"/>
       <columnExists tableName="map" columnName="createdDate"/>
       <columnExists tableName="map" columnName="modifiedDate"/>
