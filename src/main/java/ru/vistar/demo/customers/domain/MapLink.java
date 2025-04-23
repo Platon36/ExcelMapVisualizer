@@ -13,7 +13,7 @@ public class MapLink {
 
     @ManyToOne
     @JoinColumn(name = "map_id", nullable = false)
-    private Map map; // Связь с картой
+    private Map map;
 
     @Column(name = "short_url", nullable = false, unique = true)
     private String shortUrl;
@@ -27,8 +27,21 @@ public class MapLink {
     @Column(name = "modified_date")
     private Instant modifiedDate;
 
-    // Getters и Setters
+    // Метод для автоматического заполнения createdAt при сохранении
+    @PrePersist
+    public void prePersist() {
+        if (createdAt == null) {
+            createdAt = Instant.now(); // Устанавливаем текущее время при вставке в базу
+        }
+    }
 
+    // Метод для автоматического обновления modifiedDate при обновлении
+    @PreUpdate
+    public void preUpdate() {
+        modifiedDate = Instant.now(); // Устанавливаем текущее время при обновлении
+    }
+
+    // Геттеры и сеттеры
     public Long getId() {
         return id;
     }
@@ -77,4 +90,3 @@ public class MapLink {
         this.modifiedDate = modifiedDate;
     }
 }
-
