@@ -45,12 +45,12 @@ public class MapLinkDTO {
         this.createdAt = createdAt;
     }
 
-    public boolean isPublic() {
+    public boolean getIsPublic() {
         return isPublic;
     }
 
-    public void setPublic(boolean aPublic) {
-        isPublic = aPublic;
+    public void setIsPublic(boolean aPublic) {
+        this.isPublic = aPublic;
     }
 
     public Instant getModifiedDate() {

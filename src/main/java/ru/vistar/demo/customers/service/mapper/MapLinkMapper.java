@@ -1,6 +1,5 @@
 package ru.vistar.demo.customers.service.mapper;
 import ru.vistar.demo.customers.domain.MapLink;
-import ru.vistar.demo.customers.repository.MapRepository;
 import ru.vistar.demo.customers.service.dto.MapLinkDTO;
 
 public class MapLinkMapper {
@@ -15,7 +14,7 @@ public class MapLinkMapper {
         dto.setMapId(mapLink.getMap().getId()); // Используем id карты
         dto.setShortUrl(mapLink.getShortUrl());
         dto.setCreatedAt(mapLink.getCreatedAt());
-        dto.setPublic(mapLink.isPublic());
+        dto.setIsPublic(mapLink.getIsPublic());
         dto.setModifiedDate(mapLink.getModifiedDate());
 
         return dto;
@@ -33,7 +32,7 @@ public class MapLinkMapper {
 
         mapLink.setShortUrl(dto.getShortUrl());
         mapLink.setCreatedAt(dto.getCreatedAt());
-        mapLink.setPublic(dto.isPublic());
+        mapLink.setIsPublic(dto.getIsPublic());
         mapLink.setModifiedDate(dto.getModifiedDate());
 
         return mapLink;

@@ -1,17 +1,24 @@
 package ru.vistar.demo.customers.controller;
 
+import java.util.Optional;
+
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.*;
-import ru.vistar.demo.customers.domain.MapLink;
-import ru.vistar.demo.customers.service.dto.MapLinkDTO;
-import ru.vistar.demo.customers.service.mapper.MapLinkMapper;
-import ru.vistar.demo.customers.repository.MapLinkRepository;
-import ru.vistar.demo.customers.repository.MapRepository;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
 
 import jakarta.validation.Valid;
-
-import java.time.Instant;
-import java.util.Optional;
+import ru.vistar.demo.customers.domain.MapLink;
+import ru.vistar.demo.customers.repository.MapLinkRepository;
+import ru.vistar.demo.customers.repository.MapRepository;
+import ru.vistar.demo.customers.service.dto.MapLinkDTO;
+import ru.vistar.demo.customers.service.mapper.MapLinkMapper;
 
 @RestController
 @RequestMapping("/api/map-links")
@@ -52,15 +59,11 @@ public class MapLinkController {
     @PutMapping("/{id}")
     public ResponseEntity<MapLinkDTO> updateMapLink(@PathVariable Long id, @Valid @RequestBody MapLinkDTO mapLinkDTO) {
         Optional<MapLink> existingMapLinkOpt = mapLinkRepository.findById(id);
-        if (existingMapLinkOpt.isEmpty()) {
-            return ResponseEntity.notFound().build(); // MapLink не найден
-        }
 
-        MapLink existingMapLink = existingMapLinkOpt.get();
+        MapLink existingMapLink = existingMapLinkOpt.orElseThrow();
         // Обновляем поля
         existingMapLink.setShortUrl(mapLinkDTO.getShortUrl());
-        existingMapLink.setPublic(mapLinkDTO.isPublic());
-        existingMapLink.setModifiedDate(Instant.now()); // Обновляем modifiedDate вручную
+        existingMapLink.setIsPublic(mapLinkDTO.getIsPublic());
 
         // Сохраняем обновленный объект
         mapLinkRepository.save(existingMapLink);
@@ -77,5 +80,21 @@ public class MapLinkController {
 
         mapLinkRepository.deleteById(id); // Удаляем объект
         return ResponseEntity.noContent().build(); // Возвращаем успешный ответ без тела
+    }
+
+    @PatchMapping("/{id}")
+    public ResponseEntity<MapLinkDTO> updateMapLinkById(
+            @PathVariable Long id,
+            @RequestBody MapLinkDTO updateDTO) {
+
+        Optional<MapLink> mapLinkOptional = mapLinkRepository.findById(id);
+        MapLink mapLink = mapLinkOptional.orElseThrow();
+        if (updateDTO.getShortUrl() != null) {
+            mapLink.setShortUrl(updateDTO.getShortUrl());
+        }
+        mapLink.setIsPublic(updateDTO.getIsPublic());
+
+        mapLink = mapLinkRepository.save(mapLink);
+        return ResponseEntity.ok(MapLinkMapper.toDTO(mapLink));
     }
 }
