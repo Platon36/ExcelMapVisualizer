@@ -1,7 +1,17 @@
 package ru.vistar.demo.customers.domain;
 
-import jakarta.persistence.*;
 import java.time.Instant;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.PrePersist;
+import jakarta.persistence.PreUpdate;
+import jakarta.persistence.Table;
 
 @Entity
 @Table(name = "map_link")
@@ -21,7 +31,7 @@ public class MapLink {
     @Column(name = "created_at", nullable = false, updatable = false)
     private Instant createdAt;
 
-    @Column(name = "is_public", nullable = false)
+    @Column(name ="is_public")
     private boolean isPublic;
 
     @Column(name = "modified_date")
@@ -31,14 +41,15 @@ public class MapLink {
     @PrePersist
     public void prePersist() {
         if (createdAt == null) {
-            createdAt = Instant.now(); // Устанавливаем текущее время при вставке в базу
+            this.createdAt = Instant.now(); // Устанавливаем текущее время при вставке в базу
         }
+        this.modifiedDate = Instant.now();
     }
 
     // Метод для автоматического обновления modifiedDate при обновлении
     @PreUpdate
     public void preUpdate() {
-        modifiedDate = Instant.now(); // Устанавливаем текущее время при обновлении
+        this.modifiedDate = Instant.now(); // Устанавливаем текущее время при обновлении
     }
 
     // Геттеры и сеттеры
@@ -74,12 +85,12 @@ public class MapLink {
         this.createdAt = createdAt;
     }
 
-    public boolean isPublic() {
+    public boolean getIsPublic() {
         return isPublic;
     }
 
-    public void setPublic(boolean aPublic) {
-        isPublic = aPublic;
+    public void setIsPublic(boolean aPublic) {
+        this.isPublic = aPublic;
     }
 
     public Instant getModifiedDate() {
