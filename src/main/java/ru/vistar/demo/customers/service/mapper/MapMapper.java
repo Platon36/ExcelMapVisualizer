@@ -1,11 +1,11 @@
 package ru.vistar.demo.customers.service.mapper;
 
-import ru.vistar.demo.customers.domain.Map;
-import ru.vistar.demo.customers.dto.MapRequestDTO;
-import ru.vistar.demo.customers.dto.MapResponseDTO;
-import ru.vistar.demo.customers.domain.User;
-
 import java.time.LocalDateTime;
+
+import ru.vistar.demo.customers.domain.Map;
+import ru.vistar.demo.customers.domain.User;
+import ru.vistar.demo.customers.service.dto.MapRequestDTO;
+import ru.vistar.demo.customers.service.dto.MapResponseDTO;
 
 public class MapMapper {
 
