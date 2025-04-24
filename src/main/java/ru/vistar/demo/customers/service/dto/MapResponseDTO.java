@@ -1,4 +1,4 @@
-package ru.vistar.demo.customers.dto;
+package ru.vistar.demo.customers.service.dto;
 
 import java.time.LocalDateTime;
 

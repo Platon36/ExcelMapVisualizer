@@ -1,4 +1,4 @@
-package ru.vistar.demo.customers.dto;
+package ru.vistar.demo.customers.service.dto;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
