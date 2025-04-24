@@ -6,8 +6,8 @@
   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
                         http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd">
 
-  <!-- Changeset: Создание таблицы MapLink -->
-  <changeSet id="20250418160000" author="Daniel">
+  <!-- Changeset: Создание таблицы map_link с исправленным именем столбца -->
+  <changeSet id="20250423111200" author="Daniel">
     <createTable tableName="map_link">
       <column name="id" type="BIGINT" autoIncrement="true">
         <constraints primaryKey="true" nullable="false"/>
@@ -20,7 +20,8 @@
       </column>
       <column name="created_at" type="TIMESTAMP" defaultValueComputed="CURRENT_TIMESTAMP"/>
       <column name="is_public" type="BOOLEAN" defaultValue="false"/>
-      <column name="modifiedDate" type="TIMESTAMP"/>
+      <!-- Исправленное имя столбца с modifiedDate на modified_date -->
+      <column name="modified_date" type="TIMESTAMP"/>
     </createTable>
 
     <!-- Добавление внешнего ключа для связи с таблицей map -->

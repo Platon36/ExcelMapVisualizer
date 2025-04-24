@@ -145,4 +145,8 @@ public class Map implements Serializable {
                ", user=" + (user != null ? user.getId() : null) +
                '}';
     }
+
+    public Long getId() {
+        return mapId;
+    }
 }
