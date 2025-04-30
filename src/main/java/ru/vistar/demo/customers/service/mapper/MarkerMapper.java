@@ -1,40 +1,43 @@
 package ru.vistar.demo.customers.service.mapper;
 
-import java.time.LocalDateTime;
+import java.util.List;
+
+import org.mapstruct.BeanMapping;
+import org.mapstruct.Mapper;
+import org.mapstruct.Mapping;
+import org.mapstruct.MappingTarget;
+import org.mapstruct.Named;
+import org.mapstruct.NullValuePropertyMappingStrategy;
 
 import ru.vistar.demo.customers.domain.Map;
 import ru.vistar.demo.customers.domain.Marker;
-import ru.vistar.demo.customers.service.dto.MarkerRequestDTO;
-import ru.vistar.demo.customers.service.dto.MarkerResponseDTO;
+import ru.vistar.demo.customers.service.dto.MarkerDTO;
 
-public class MarkerMapper {
+@Mapper(componentModel = "spring")
+public interface MarkerMapper extends EntityMapper<MarkerDTO, Marker> {
 
-    public static Marker toEntity(MarkerRequestDTO dto, Map map) {
-        Marker marker = new Marker();
-        marker.setMap(map);
-        marker.setLatitude(dto.getLatitude());
-        marker.setLongitude(dto.getLongitude());
-        marker.setType(dto.getType());
-        marker.setPrice(dto.getPrice());
-        marker.setAttributes(dto.getAttributes());
-        marker.setIconId(dto.getIconId());
-        marker.setCreatedDate(LocalDateTime.now());
-        marker.setModifiedDate(LocalDateTime.now());
-        return marker;
+    @Override
+    @Mapping(source = "map.mapId", target = "mapId")
+    MarkerDTO toDto(Marker marker);
+
+    @Override
+    List<MarkerDTO> toDto(List<Marker> entities);
+
+    @Override
+    @Mapping(target = "map", source = "mapId", qualifiedByName = "mapIdToMap")
+    Marker toEntity(MarkerDTO markerDto);
+
+    @Named("mapIdToMap")
+    default Map mapIdToMap(Long mapId) {
+        if (mapId == null) return null;
+        Map map = new Map();
+        map.setMapId(mapId);
+        return map;
     }
 
-    public static MarkerResponseDTO toDTO(Marker marker) {
-        return new MarkerResponseDTO(
-            marker.getId(),
-            marker.getMap() != null ? marker.getMap().getMapId() : null,
-            marker.getLatitude(),
-            marker.getLongitude(),
-            marker.getType(),
-            marker.getPrice(),
-            marker.getAttributes(),
-            marker.getIconId(),
-            marker.getCreatedDate(),
-            marker.getModifiedDate()
-        );
-    }
+
+    @BeanMapping(nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE)
+    @Override
+    @Mapping(target = "map", source = "mapId", qualifiedByName = "mapIdToMap")
+    void partialUpdate(@MappingTarget Marker entity, MarkerDTO dto);
 }

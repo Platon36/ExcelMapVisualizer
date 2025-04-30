@@ -13,14 +13,14 @@ import com.opencsv.CSVReader;
 import com.opencsv.exceptions.CsvValidationException;
 
 import ru.vistar.demo.customers.service.FileParser;
-import ru.vistar.demo.customers.service.dto.MarkerRequestDTO;
+import ru.vistar.demo.customers.service.dto.MarkerDTO;
 
 @Component("csvParser")
 public class CsvFileParserImpl implements FileParser {
 
     @Override
-    public List<MarkerRequestDTO> parse(MultipartFile file) throws IOException {
-        List<MarkerRequestDTO> markers = new ArrayList<>();
+    public List<MarkerDTO> parse(MultipartFile file) throws IOException {
+        List<MarkerDTO> markers = new ArrayList<>();
 
         try (Reader reader = new InputStreamReader(file.getInputStream());
             CSVReader csvReader = new CSVReader(reader)) {
@@ -33,7 +33,7 @@ public class CsvFileParserImpl implements FileParser {
                     nextLine = csvReader.readNext();
                     if (nextLine == null) break;
 
-                    MarkerRequestDTO dto = new MarkerRequestDTO();
+                    MarkerDTO dto = new MarkerDTO();
                     dto.setLatitude(Double.valueOf(nextLine[0]));
                     dto.setLongitude(Double.valueOf(nextLine[1]));
                     dto.setType(nextLine[2]);

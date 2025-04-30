@@ -5,8 +5,8 @@ import java.util.List;
 
 import org.springframework.web.multipart.MultipartFile;
 
-import ru.vistar.demo.customers.service.dto.MarkerRequestDTO;
+import ru.vistar.demo.customers.service.dto.MarkerDTO;
 
 public interface FileParser {
-    List<MarkerRequestDTO> parse(MultipartFile file) throws IOException;
+    List<MarkerDTO> parse(MultipartFile file) throws IOException;
 }

@@ -1,12 +1,26 @@
 package ru.vistar.demo.customers.domain;
 
-import jakarta.persistence.*;
+import java.io.Serializable;
+import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
+
 import org.hibernate.annotations.Cache;
 import org.hibernate.annotations.CacheConcurrencyStrategy;
 
-import java.io.Serializable;
-import java.time.LocalDateTime;
-import java.util.Objects;
+import jakarta.persistence.CascadeType;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.PrePersist;
+import jakarta.persistence.PreUpdate;
+import jakarta.persistence.SequenceGenerator;
+import jakarta.persistence.Table;
 
 @Entity
 @Table(name = "map")
@@ -22,16 +36,19 @@ public class Map implements Serializable {
     @JoinColumn(name = "user_id")
     private User user;
 
+    @OneToMany(mappedBy = "map", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<Marker> markers = new ArrayList<>();
+
     @Column(name = "title", nullable = false)
     private String title;
 
     @Column(name = "is_public", columnDefinition = "boolean default false")
     private boolean isPublic;
 
-    @Column(name = "createdDate", columnDefinition = "TIMESTAMP DEFAULT CURRENT_TIMESTAMP")
+    @Column(name = "created_date", columnDefinition = "TIMESTAMP DEFAULT CURRENT_TIMESTAMP")
     private LocalDateTime createdDate;
 
-    @Column(name = "modifiedDate")
+    @Column(name = "modified_date")
     private LocalDateTime modifiedDate;
 
 
@@ -48,6 +65,23 @@ public class Map implements Serializable {
         return this;
     }
 
+    public List<Marker> getMarkers() {
+        return markers;
+    }
+
+    public void setMarkers(List<Marker> markers) {
+        this.markers = markers;
+    }
+
+    public void addMarker(Marker marker) {
+        this.getMarkers().add(marker);
+        marker.setMap(this);
+    }
+
+    public void removeMarker(Marker marker) {
+        markers.remove(marker);
+        marker.setMap(null);
+    }
 
     public User getUser() {
         return user;
@@ -148,5 +182,16 @@ public class Map implements Serializable {
 
     public Long getId() {
         return mapId;
+    }
+
+    @PrePersist
+    public void onCreate() {
+        this.createdDate = LocalDateTime.now();
+        this.modifiedDate = LocalDateTime.now();
+    }
+
+    @PreUpdate
+    public void onUpdate() {
+        this.modifiedDate = LocalDateTime.now();
     }
 }

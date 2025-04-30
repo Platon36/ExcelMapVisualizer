@@ -39,17 +39,14 @@ public class MapLink {
 
     // Метод для автоматического заполнения createdAt при сохранении
     @PrePersist
-    public void prePersist() {
-        if (createdAt == null) {
-            this.createdAt = Instant.now(); // Устанавливаем текущее время при вставке в базу
-        }
+    public void onCreate() {
+        this.createdAt = Instant.now();
         this.modifiedDate = Instant.now();
     }
 
-    // Метод для автоматического обновления modifiedDate при обновлении
     @PreUpdate
-    public void preUpdate() {
-        this.modifiedDate = Instant.now(); // Устанавливаем текущее время при обновлении
+    public void onUpdate() {
+        this.modifiedDate = Instant.now();
     }
 
     // Геттеры и сеттеры
