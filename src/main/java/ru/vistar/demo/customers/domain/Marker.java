@@ -2,21 +2,12 @@ package ru.vistar.demo.customers.domain;
 
 import java.io.Serializable;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
+import jakarta.persistence.*;
 import org.hibernate.annotations.Cache;
 import org.hibernate.annotations.CacheConcurrencyStrategy;
-
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.JoinColumn;
-import jakarta.persistence.ManyToOne;
-import jakarta.persistence.PrePersist;
-import jakarta.persistence.PreUpdate;
-import jakarta.persistence.SequenceGenerator;
-import jakarta.persistence.Table;
 
 @Entity
 @Table(name = "marker")
@@ -42,7 +33,7 @@ public class Marker implements Serializable {
     @Column(name = "type", length = 50)
     private String type;
 
-    @Column(name = "price")
+    @Column(name = "price", nullable = true)
     private Double price;
 
     @Column(name = "attributes", length = 255)
@@ -51,10 +42,10 @@ public class Marker implements Serializable {
     @Column(name = "iconId", length = 255)
     private String iconId;
 
-    @Column(name = "createdDate", columnDefinition = "TIMESTAMP DEFAULT CURRENT_TIMESTAMP")
+    @Column(name = "created_date", columnDefinition = "TIMESTAMP DEFAULT CURRENT_TIMESTAMP")
     private LocalDateTime createdDate;
 
-    @Column(name = "modifiedDate")
+    @Column(name = "modified_date")
     private LocalDateTime modifiedDate;
 
     public Long getId() {

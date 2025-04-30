@@ -13,21 +13,21 @@ import org.springframework.stereotype.Component;
 import org.springframework.web.multipart.MultipartFile;
 
 import ru.vistar.demo.customers.service.FileParser;
-import ru.vistar.demo.customers.service.dto.MarkerRequestDTO;
+import ru.vistar.demo.customers.service.dto.MarkerDTO;
 
 @Component("excelParser")
 public class ExcelFileParserImpl implements FileParser {
 
     @Override
-    public List<MarkerRequestDTO> parse(MultipartFile file) throws IOException {
-        List<MarkerRequestDTO> markers = new ArrayList<>();
+    public List<MarkerDTO> parse(MultipartFile file) throws IOException {
+        List<MarkerDTO> markers = new ArrayList<>();
         try (Workbook workbook = new XSSFWorkbook(file.getInputStream())) {
             Sheet sheet = workbook.getSheetAt(0);
             for (Row row : sheet) {
                 if (row.getRowNum() == 0) continue;
 
                 try {
-                    MarkerRequestDTO dto = new MarkerRequestDTO();
+                    MarkerDTO dto = new MarkerDTO();
                     dto.setLatitude(getNumericValue(row, 0));
                     dto.setLongitude(getNumericValue(row, 1));
                     dto.setType(getStringValue(row, 2));

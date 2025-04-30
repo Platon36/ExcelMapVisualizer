@@ -1,11 +1,13 @@
 package ru.vistar.demo.customers.service.dto;
 
-import io.swagger.v3.oas.annotations.media.Schema;
-import jakarta.validation.constraints.*;
 import java.io.Serializable;
 import java.time.Instant;
 import java.time.ZonedDateTime;
 import java.util.Objects;
+
+import io.swagger.v3.oas.annotations.media.Schema;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
 import ru.vistar.demo.customers.domain.enumeration.Sex;
 
 /**
@@ -13,6 +15,7 @@ import ru.vistar.demo.customers.domain.enumeration.Sex;
  */
 @SuppressWarnings("common-java:DuplicatedBlocks")
 public class CustomersDTO implements Serializable {
+    private static final long serialVersionUID = 1L;
 
     private Long customerId;
 

@@ -1,34 +1,29 @@
 package ru.vistar.demo.customers.service.mapper;
 
-import java.time.LocalDateTime;
-
+import org.mapstruct.*;
 import ru.vistar.demo.customers.domain.Map;
-import ru.vistar.demo.customers.domain.User;
-import ru.vistar.demo.customers.service.dto.MapRequestDTO;
-import ru.vistar.demo.customers.service.dto.MapResponseDTO;
+import ru.vistar.demo.customers.service.dto.MapDTO;
 
-public class MapMapper {
+/**
+ * Mapper for the entity {@link Map} and its DTO {@link MapDTO}.
+ */
+@Mapper(componentModel = "spring", uses = MarkerMapper.class)
+public interface MapMapper extends EntityMapper<MapDTO, Map> {
+    @Override
+    @Mapping(source = "public", target = "isPublic")
+    @Mapping(source = "user.id", target = "userId")
+    MapDTO toDto(Map entity);
 
-    // Преобразуем MapRequestDTO в Map (Entity)
-    public static Map toEntity(MapRequestDTO dto, User user) {
-        Map map = new Map();
-        map.setTitle(dto.getTitle());
-        map.setPublic(dto.getIsPublic());
-        map.setUser(user);
-        map.setCreatedDate(LocalDateTime.now());  // Присваиваем текущую дату и время
-        map.setModifiedDate(LocalDateTime.now()); // Можно установить модификацию сразу, или оставить на потом
-        return map;
-    }
+    @Override
+    @Mapping(target = "public", source = "isPublic")
+    @Mapping(target = "user", ignore = true)
+    @Mapping(target = "markers", ignore = true)
+    Map toEntity(MapDTO dto);
 
-    // Преобразуем Map (Entity) в MapResponseDTO
-    public static MapResponseDTO toDTO(Map map) {
-        return new MapResponseDTO(
-            map.getMapId(),
-            map.getTitle(),
-            map.isPublic(),
-            map.getCreatedDate(),
-            map.getModifiedDate(),
-            map.getUser() != null ? map.getUser().getId() : null // Если user не null, передаем его id
-        );
-    }
+    @Override
+    @BeanMapping(nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE)
+    @Mapping(target = "public", source = "isPublic")
+    @Mapping(target = "user", ignore = true)
+    @Mapping(target = "markers", ignore = true)
+    void partialUpdate(@MappingTarget Map entity, MapDTO dto);
 }
