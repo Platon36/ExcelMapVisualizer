@@ -1,7 +1,7 @@
 import React from 'react';
 import { connect } from 'react-redux';
 
-class Maps extends React.Component {
+class MapMarker extends React.Component {
   render() {
     return (
       <div className="card w-50 p-3">
@@ -21,4 +21,4 @@ class Maps extends React.Component {
   }
 }
 
-export default connect()(Maps);
+export default connect()(MapMarker);

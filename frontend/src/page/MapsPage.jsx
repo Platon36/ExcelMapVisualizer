@@ -1,7 +1,8 @@
-import {React} from "react"
-import Maps from '../feature/maps/Map'
-
-
-export const MapsPage = () => {
-    return <Maps/>
-}
+export default function MapsPage(props) {
+    return (
+        <div>
+        <p>Maps Info here ...</p>
+        
+      </div>
+    );
+  }
