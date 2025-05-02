@@ -12,6 +12,7 @@ import { ProtectedRoute } from '../shared/ProtectedRoute';
 import Logout from '../feature/Logout';
 import Nav from 'react-bootstrap/Nav';
 import { useAuth } from '../shared/AuthProvider';
+import 'bootstrap/dist/css/bootstrap.min.css';
 
 const  App = () => {
     return <BrowserRouter>
@@ -36,7 +37,7 @@ const  App = () => {
           <Routes>
             <Route path="/login" element={<LoginPage />} />
             <Route path="/app" element={<ProtectedRoute  />}>
-                <Route path="/app/mapmarker" element={<MapMarkerPage />} />
+                <Route path="/app/maps/:mapId" element={<MapMarkerPage />} />
                 <Route path="/app/maps" element={<MapsPage />} />
                 <Route path="/app/customers" element={<CustomersPage />} />
                 <Route path="/app/customers/:id" element={<OneCustomerPage />} />
