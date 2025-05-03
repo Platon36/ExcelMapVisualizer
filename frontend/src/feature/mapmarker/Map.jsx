@@ -1,10 +1,15 @@
+//frontend\src\feature\mapmarker\MarkerList.jsx
 import React from 'react';
-import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet';
 import { useDispatch, useSelector } from 'react-redux';
 import { setViewport, selectMarker } from './mapSlice';
+
+import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet';
+import L from 'leaflet';
+
 import 'leaflet/dist/leaflet.css';
 import './Map.css';
-import L from 'leaflet';
+
+
 
 delete L.Icon.Default.prototype._getIconUrl;
 L.Icon.Default.mergeOptions({

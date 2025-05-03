@@ -1,3 +1,4 @@
+//frontend\src\feature\mapmarker\markerListSlice.js
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import MapMarkerAPI from '../../shared/services/MapMarkerService';
 
