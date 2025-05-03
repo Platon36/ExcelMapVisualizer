@@ -38,6 +38,7 @@ const  App = () => {
             <Route path="/app" element={<ProtectedRoute  />}>
                 <Route path="/app/mapmarker" element={<MapMarkerPage />} />
                 <Route path="/app/maps" element={<MapsPage />} />
+                <Route path="/app/maps/:mapId/links" element={<MapLinkPage />} />
                 <Route path="/app/customers" element={<CustomersPage />} />
                 <Route path="/app/customers/:id" element={<OneCustomerPage />} />
             </Route>
