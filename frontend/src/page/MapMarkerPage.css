@@ -1,0 +1,19 @@
+.page-container {
+    display: flex;
+    height: 100vh;
+  }
+  
+  .page-container > * {
+    flex: 1;
+    padding: 20px;
+  }
+  
+  .marker-list {
+    overflow-y: auto;
+    height: 100%;
+  }
+  
+  .map-container {
+    height: 100%;
+    width: 10%;
+  }

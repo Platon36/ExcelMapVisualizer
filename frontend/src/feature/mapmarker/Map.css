@@ -1,0 +1,21 @@
+/* Обязательные стили для корректного отображения карты */
+.leaflet-container {
+    height: 100%;
+    width: 100%;
+    min-height: 400px; /* Минимальная высота на случай пустого контейнера */
+  }
+  
+  .leaflet-popup-content-wrapper {
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+  }
+  
+  .leaflet-popup-content h3 {
+    margin: 0 0 5px 0;
+    font-size: 16px;
+  }
+  
+  .leaflet-popup-content p {
+    margin: 3px 0;
+    font-size: 14px;
+  }

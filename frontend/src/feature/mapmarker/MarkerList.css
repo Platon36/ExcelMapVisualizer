@@ -1,0 +1,21 @@
+.marker-list {
+    border-right: 1px solid #ccc;
+  }
+  
+.marker-item {
+    padding: 10px;
+    margin-bottom: 10px;
+    border-bottom: 1px solid #eee;
+    cursor: pointer;
+  }
+  
+.marker-item:hover {
+    background-color: #f5f5f5;
+  }
+
+.empty-state {
+    padding: 20px;
+    text-align: center;
+    color: #666;
+    font-style: italic;
+  }

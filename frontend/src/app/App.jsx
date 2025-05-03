@@ -10,37 +10,32 @@ import MapsPage from '../page/MapsPage';
 import HomePage from '../page/HomePage';
 import { ProtectedRoute } from '../shared/ProtectedRoute';
 import Logout from '../feature/Logout';
-import Nav from 'react-bootstrap/Nav';
-import { useAuth } from '../shared/AuthProvider';
-import 'bootstrap/dist/css/bootstrap.min.css';
 
 const  App = () => {
-    return <BrowserRouter>
+    return (
+    <BrowserRouter>
         <div>
-          <Nav>
-            <Nav.Item>
-              <Nav.Link href="/">Home</Nav.Link>
-            </Nav.Item>
-            <Nav.Item>
-              <Nav.Link href="/app/mapmarker">MapMarker</Nav.Link>
-            </Nav.Item>
-            <Nav.Item>
-              <Nav.Link href="/app/maps">Maps</Nav.Link>
-            </Nav.Item>
-            <Nav.Item>
-              <Nav.Link href="/app/maplinks">MapLinks</Nav.Link>
-            </Nav.Item>
-            <Nav.Item>
-              <Nav.Link href="/logout">Logout</Nav.Link>
-            </Nav.Item>
-          </Nav>
+          <ul className="nav nav-tabs">
+            <li className="nav-item">
+              <Link className="nav-link" to="/">Home</Link>
+            </li>
+            <li className="nav-item">
+              <Link className="nav-link" to="/app/maps">Maps</Link>
+            </li>
+            <li className="nav-item">
+              <Link className="nav-link" to="/app/maplinks">MapLinks</Link>
+            </li>
+            <li className="nav-item">
+              <Link className="nav-link" to="/logout">Logout</Link>
+            </li>
+          </ul>
           <Routes>
             <Route path="/login" element={<LoginPage />} />
             <Route path="/app" element={<ProtectedRoute  />}>
-                <Route path="/app/maps/:mapId" element={<MapMarkerPage />} />
-                <Route path="/app/maps" element={<MapsPage />} />
-                <Route path="/app/customers" element={<CustomersPage />} />
-                <Route path="/app/customers/:id" element={<OneCustomerPage />} />
+                <Route path="maps/:mapId" element={<MapMarkerPage />} />
+                <Route path="maps" element={<MapsPage />} />
+                <Route path="customers" element={<CustomersPage />} />
+                <Route path="customers/:id" element={<OneCustomerPage />} />
             </Route>
             <Route path="/app/maplinks" element={<MapLinkPage />} />
             <Route path="/logout" element={<Logout />} />
@@ -49,6 +44,7 @@ const  App = () => {
           </Routes>
         </div>
     </BrowserRouter>
+    );
   }
 
 export default App;
