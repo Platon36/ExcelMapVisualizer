@@ -2,11 +2,13 @@ import React, { useState, useEffect } from 'react';
 import { Link } from "react-router";
 import MapsAPI from '../shared/services/MapsService';
 import './MapsPage.css';
+import { CreateMapForm } from '../components/CreateMapForm';
 
 export default function MapsPage(props) {
     const [maps, setMaps] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
+    const [showCreateForm, setShowCreateForm] = useState(false);
 
     useEffect(() => {
         MapsAPI.getAllMaps()
@@ -23,9 +25,32 @@ export default function MapsPage(props) {
     if (loading) return <div>Загрузка карт...</div>;
     if (error) return <div>Ошибка: {error}</div>;
 
+    const handleMapCreated = (newMap) => {
+        setMaps([...maps, newMap]);
+        setShowCreateForm(false);
+    };
+
+
     return (
+
         <div className="maps-container">
-            <h2>Мои карты</h2>
+            <div className="maps-header">
+                <h2>Список карт</h2>
+                <button
+                    className="create-map-btn"
+                    onClick={() => setShowCreateForm(true)}
+                >
+                    + Новая карта
+                </button>
+            </div>
+
+            {showCreateForm && (
+                <CreateMapForm
+                    onClose={() => setShowCreateForm(false)}
+                    onCreate={handleMapCreated}
+                />
+            )}
+
             <div className="maps-grid">
                 {maps.map(map => (
                     <Link
