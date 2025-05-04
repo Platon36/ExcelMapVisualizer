@@ -94,7 +94,6 @@ const MapLinkPage = () => {
         e.preventDefault();
         if (editingLink && editingLink.id) {
             const { id, shortUrl } = editingLink;
-            //const updatedLink = {shortUrl};
             const updatedLink = {id, shortUrl};
             console.log(updatedLink);
             
@@ -119,68 +118,71 @@ const MapLinkPage = () => {
     if (error) return <p style={{ color: "red" }}>{error}</p>;
 
     return (
-        <div className={styles.container}>
-            <h1 style={{ color: "white" }}>Ссылки для карты ID: {mapId} </h1>
-            <button onClick={createLink} className={styles.button}>Создать новую ссылку</button>
-            <button onClick={toggleFormVisibility} className={styles.button}>
+        <div className={styles.mapLinkContainer}>
+            <h1 className={styles.mapLinkTitle}>Ссылки для карты ID: {mapId} </h1>
+            <button onClick={createLink} className={styles.mapLinkButton}>Создать новую ссылку</button>
+            <button onClick={toggleFormVisibility} className={styles.mapLinkButton}>
                 {showForm ? "Отмена" : "Создать новую ссылку вручную"}
             </button>
 
             {showForm && (
-                <form onSubmit={handleSubmit} className={styles.form}>
+                <form onSubmit={handleSubmit} className={styles.mapLinkForm}>
                     <div>
-                        <label style={{ color: "black" }}>Короткий URL:</label>
+                        <label className={styles.mapLinkFormLabel}>Короткий URL:</label>
                         <input
                             type="text"
                             name="shortUrl"
                             value={newLinkData.shortUrl}
                             onChange={handleFormChange}
                             required
+                            className={styles.mapLinkFormInput}
                         />
                     </div>
-                    <div className={styles.checkboxContainer}>
-                        <label style={{ color: "black" }}>Публичная:</label>
+                    <div className={styles.mapLinkCheckboxContainer}>
+                        <label className={styles.mapLinkFormLabel}>Публичная:</label>
                         <input
                             type="checkbox"
                             name="isPublic"
                             checked={newLinkData.isPublic}
                             onChange={handleFormChange}
+                            className={styles.mapLinkCheckbox}
                         />
                     </div>
-                    <button type="submit" className={styles.button}>Создать</button>
+                    <button type="submit" className={styles.mapLinkFormButton}>Создать</button>
                 </form>
             )}
 
             {editingLink && (
-                <form onSubmit={handleEditSubmit} className={styles.form}>
+                <form onSubmit={handleEditSubmit} className={styles.mapLinkForm}>
                     <div>
-                        <label style={{ color: "black" }}>Новое название URL:</label>
+                        <label className={styles.mapLinkFormLabel}>Новое название URL:</label>
                         <input
                             type="text"
                             value={editingLink.shortUrl}
                             onChange={handleEditChange}
                             required
+                            className={styles.mapLinkFormInput}
                         />
                     </div>
-                    <button type="submit" className={styles.button}>Сохранить</button>
-                    <button type="button" onClick={() => setEditingLink(null)} className={styles.button}>Отмена</button>
+                    <button type="submit" className={styles.mapLinkFormButton}>Сохранить</button>
+                    <button type="button" onClick={() => setEditingLink(null)} className={styles.mapLinkButton}>Отмена</button>
                 </form>
             )}
 
-            <ul>
+            <ul className={styles.mapLinkList}>
                 {links.map(link => (
-                    <li key={link.id}>
+                    <li key={link.id} className={styles.mapLinkItem}>
                         <p><strong>ID:</strong> {link.id}</p>
                         <p><strong>Карта:</strong> {link.mapId}</p>
                         <p><strong>Короткий URL:</strong> {link.shortUrl}</p>
                         <p><strong>Публична:</strong> {link.isPublic ? "Да" : "Нет"}</p>
                         <p><strong>Создана:</strong> {link.createdAt}</p>
                         <p><strong>Изменена:</strong> {link.modifiedDate}</p>
-                        <button onClick={() => deleteLink(link.id)} className={styles.button}>Удалить</button>
-                        <button onClick={() => togglePublic(link)} className={styles.button}>
+                        <button onClick={() => deleteLink(link.id)} className={styles.mapLinkButton}>Удалить</button>
+                        <button onClick={() => togglePublic(link)} className={styles.mapLinkButton}>
                             Сделать {link.isPublic ? "приватной" : "публичной"}
                         </button>
-                        <button onClick={() => setEditingLink(link)} className={styles.button}>
+                        <button onClick={() => setEditingLink(link)} className={styles.mapLinkButton}>
                             Поменять название
                         </button>
                         <hr />
