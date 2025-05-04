@@ -94,8 +94,10 @@ const MapLinkPage = () => {
         e.preventDefault();
         if (editingLink && editingLink.id) {
             const { id, shortUrl } = editingLink;
-            const updatedLink = { shortUrl };
-
+            //const updatedLink = {shortUrl};
+            const updatedLink = {id, shortUrl};
+            console.log(updatedLink);
+            
             MapLinkServiceAPI.patch(id, updatedLink)
                 .then((res) => {
                     setEditingLink(null);

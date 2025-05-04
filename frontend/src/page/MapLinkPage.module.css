@@ -1,15 +1,15 @@
 .container {
     font-family: Arial, sans-serif;
     padding: 20px;
-  }
-  
-  h1 {
+}
+
+h1 {
     font-size: 24px;
     color: #333;
     margin-bottom: 20px;
-  }
-  
-  button {
+}
+
+button {
     background-color: #007bff;
     color: white;
     padding: 10px 20px;
@@ -18,66 +18,66 @@
     margin: 5px;
     border-radius: 5px;
     transition: background-color 0.3s ease;
-  }
-  
-  button:hover {
+}
+
+button:hover {
     background-color: #0056b3;
-  }
-  
-  ul {
+}
+
+ul {
     list-style: none;
     padding: 0;
-  }
-  
-  li {
+}
+
+li {
     background-color: #f9f9f9;
     margin: 10px 0;
     padding: 15px;
     border-radius: 8px;
     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-  }
-  
-  li p {
+}
+
+li p {
     margin: 5px 0;
     color: #555;
-  }
-  
-  input[type="text"] {
+}
+
+input[type="text"] {
     padding: 8px;
     font-size: 14px;
     border-radius: 5px;
     border: 1px solid #ddd;
     margin-right: 10px;
-  }
-  
-  input[type="checkbox"] {
+}
+
+input[type="checkbox"] {
     margin-left: 10px;
-  }
-  
-  form {
+}
+
+form {
     margin: 20px 0;
     background-color: #f2f2f2;
     padding: 15px;
     border-radius: 8px;
     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-  }
-  
-  form label {
+}
+
+form label {
     display: block;
     margin-bottom: 5px;
     font-weight: bold;
-  }
-  
-  form input {
+}
+
+form input {
     width: 100%;
     margin-bottom: 10px;
-  }
-  
-  form button {
+}
+
+form button {
     width: 100%;
     padding: 12px;
     font-size: 16px;
-  }
+}
 
 .checkboxContainer {
     display: flex;
