@@ -1,8 +1,6 @@
 import React, { Component } from 'react';
 import '../assets/App.css';
 import { Route, Routes, BrowserRouter, Link } from "react-router";
-import { CustomersPage } from '../page/CustomersPage';
-import { OneCustomerPage } from '../page/OneCustomerPage';
 import { MapMarkerPage } from '../page/MapMarkerPage'
 import { LoginPage } from '../page/LoginPage';
 import MapLinkPage from '../page/MapLinkPage';
@@ -32,8 +30,6 @@ const  App = () => {
                 <Route path="maps/:mapId" element={<MapMarkerPage />} />
                 <Route path="/app/maps/:mapId/links" element={<MapLinkPage />} />
                 <Route path="maps" element={<MapsPage />} />
-                <Route path="customers" element={<CustomersPage />} />
-                <Route path="customers/:id" element={<OneCustomerPage />} />
             </Route>
             <Route path="/logout" element={<Logout />} />
             <Route path="/" exact="true" element={<HomePage />} />
