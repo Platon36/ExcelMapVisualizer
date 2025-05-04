@@ -17,14 +17,13 @@ export const MarkerList = () => {
   const [showDeleteModal, setShowDeleteModal] = useState(false);
   const [showAddModal, setShowAddModal] = useState(false);
   const [markerToDelete, setMarkerToDelete] = useState(null);
-
   const dispatch = useDispatch();
+  const navigate = useNavigate();
   const { title, mapId } = useSelector((state) => state.map);
   const { items: markers } = useSelector((state) => state.markers);
   const selectedMarker = useSelector((state) => state.map.selectedMarker);
 
   const activeMarker = markers.find(m => m.id === selectedMarker);
-  const navigate = useNavigate();
 
   const handleDelete = (markerId) => {
     setMarkerToDelete(markerId);
@@ -78,7 +77,7 @@ export const MarkerList = () => {
         <button className="btn btn-success btn-sm" onClick={() => setShowAddModal(true)}>
           Add new marker 
         </button>
-        <button className="btn btn-outline-info btn-sm" onClick={() => navigate(`/maps/${mapId}/links`)}>
+        <button className="btn btn-outline-info btn-sm" onClick={() => navigate(`/app/maps/${mapId}/links`)}>
           MapLinks
         </button>
       </div>

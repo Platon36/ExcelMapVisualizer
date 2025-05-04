@@ -47,16 +47,18 @@ export const deleteMarker = createAsyncThunk(
   }
 );
 
+const initialState = {
+  items: [],
+  fetchStatus: 'idle',
+  createStatus: 'idle',
+  updateStatus: 'idle',
+  deleteStatus: 'idle',
+  error: null,
+}
+
 const markersSlice = createSlice({
   name: 'markers',
-  initialState: {
-    items: [],
-    fetchStatus: 'idle',
-    createStatus: 'idle',
-    updateStatus: 'idle',
-    deleteStatus: 'idle',
-    error: null,
-  },
+  initialState,
   reducers: {
     resetMarkersState: (state) => {
       return { ...initialState };

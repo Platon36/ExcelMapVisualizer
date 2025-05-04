@@ -2,7 +2,7 @@ import React from 'react';
 import { useDispatch } from 'react-redux';
 import { selectMarker } from './mapSlice';
 import './MarkerCard.css';
-import {markerIcons} from './markerIcons';
+import {markerIcons} from '../../assets/markerIcons';
 
 export const MarkerCard = ({ marker, selectedMarker }) => {
 const dispatch = useDispatch();

@@ -1,6 +1,6 @@
 import React from 'react';
 import './MarkerDetailsPanel.css';
-import {markerIcons} from './markerIcons';
+import {markerIcons} from '../../assets/markerIcons';
 
 export const MarkerDetailsPanel = ({ activeMarker, onClose, onEdit, onDelete }) => {
   return (

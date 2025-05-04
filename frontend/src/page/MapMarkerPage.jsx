@@ -6,8 +6,8 @@ import { useDispatch, useSelector, shallowEqual } from 'react-redux';
 import { Map } from '../feature/mapmarker/Map';
 import { MarkerList } from '../feature/mapmarker/MarkerList';
 
-import { fetchMarkers } from '../feature/mapmarker/markerListSlice';
-import { fetchMapData } from '../feature/mapmarker/mapSlice';
+import { fetchMarkers, resetMarkersState } from '../feature/mapmarker/markerListSlice';
+import { fetchMapData, resetMapState } from '../feature/mapmarker/mapSlice';
 
 import './MapMarkerPage.css';
 
@@ -44,7 +44,7 @@ export const MapMarkerPage = () => {
       dispatch(resetMapState());
       dispatch(resetMarkersState());
     };
-  }, [mapId]);
+  }, [, dispatch]);
 
   const isLoading = mapStatus === 'loading' || markersStatus === 'loading';
   const error = mapError || markersError;

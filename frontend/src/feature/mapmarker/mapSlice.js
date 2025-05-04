@@ -13,43 +13,27 @@ export const fetchMapData = createAsyncThunk(
     }
   }
 );
-
-// let saveTimeout;
-// const SAVE_DELAY = 1000;
-// const loadViewportFromStorage = () => {
-//   try {
-//     console.log("tried");
-//     const saved = localStorage.getItem('mapViewport');
-//     return saved ? JSON.parse(saved) : null;
-//   } catch (e) {
-//     console.error('Error loading viewport from storage:', e);
-//     return null;
-//   }
-// };
+const initialState = {
+  mapId: null,
+  title: "New Untitled Map",
+  viewport:  {
+    center: [51.67,39.21],
+    zoom: 12,
+  },
+  selectedMarker: null,
+  status: "idle",
+  error: null,
+};
 
 const mapSlice = createSlice({
     name: 'map',
-    initialState: {
-      mapId: null,
-      title: 'New Untitled Map',
-      viewport: /*loadViewportFromStorage() ||*/ {
-        center: [51.67,39.21],
-        zoom: 12,
-      },
-      selectedMarker: null,
-      status: 'idle',
-      error: null,
-    },
+    initialState,
     reducers: {
       setViewport: (state, action) => {
         state.viewport = {
           ...state.viewport,
           ...action.payload
         };
-        // clearTimeout(saveTimeout);
-        // saveTimeout = setTimeout(() => {
-        //   localStorage.setItem('mapViewport', JSON.stringify(state.viewport));
-        // }, SAVE_DELAY);
       },
       resetViewport: (state) => {
         state.viewport = initialState.viewport;
@@ -57,9 +41,7 @@ const mapSlice = createSlice({
       selectMarker: (state, action) => {
         state.selectedMarker = action.payload;
       },
-      resetMapState: (state) => {
-        return { ...initialState }; 
-      },
+      resetMapState: () => initialState,
     },
     extraReducers: (builder) => {
       builder

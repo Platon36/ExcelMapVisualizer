@@ -23,9 +23,6 @@ const  App = () => {
               <Link className="nav-link" to="/app/maps">Maps</Link>
             </li>
             <li className="nav-item">
-              <Link className="nav-link" to="/app/maplinks">MapLinks</Link>
-            </li>
-            <li className="nav-item">
               <Link className="nav-link" to="/logout">Logout</Link>
             </li>
           </ul>
@@ -33,11 +30,11 @@ const  App = () => {
             <Route path="/login" element={<LoginPage />} />
             <Route path="/app" element={<ProtectedRoute  />}>
                 <Route path="maps/:mapId" element={<MapMarkerPage />} />
+                <Route path="/app/maps/:mapId/links" element={<MapLinkPage />} />
                 <Route path="maps" element={<MapsPage />} />
                 <Route path="customers" element={<CustomersPage />} />
                 <Route path="customers/:id" element={<OneCustomerPage />} />
             </Route>
-            <Route path="/app/maplinks" element={<MapLinkPage />} />
             <Route path="/logout" element={<Logout />} />
             <Route path="/" exact="true" element={<HomePage />} />
             <Route path="*" element={<div>404... not found </div>} />

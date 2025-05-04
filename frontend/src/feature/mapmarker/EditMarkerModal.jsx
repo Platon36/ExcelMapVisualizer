@@ -1,6 +1,6 @@
 import React from 'react';
 import './EditMarkerModal.css';
-import {markerIcons} from './markerIcons';
+import {markerIcons} from '../../assets/markerIcons';
 
 
 export const EditMarkerModal = ({ marker, mode = 'edit', onClose, onSave }) => {
