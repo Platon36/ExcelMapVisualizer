@@ -10,6 +10,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import ru.vistar.demo.customers.domain.Map;
+import ru.vistar.demo.customers.domain.Marker;
 import ru.vistar.demo.customers.domain.User;
 import ru.vistar.demo.customers.repository.MapRepository;
 import ru.vistar.demo.customers.repository.MarkerRepository;
@@ -148,4 +149,19 @@ public class MapServiceImpl implements MapService {
             .map(markerMapper::toDto)
             .collect(Collectors.toList());
     }
+
+    @Override
+    public MarkerDTO addMarkerToMap(Long mapId, MarkerDTO markerDTO) {
+        log.debug("Request to add Marker to Map {} : {}", mapId, markerDTO);
+        
+        Map map = mapRepository.findById(mapId)
+            .orElseThrow(() -> new IllegalArgumentException("Map not found for ID: " + mapId));
+
+        Marker marker = markerMapper.toEntity(markerDTO);
+
+        marker.setMap(map);
+        marker = markerRepository.save(marker);
+        return markerMapper.toDto(marker);
+    }
+
 }

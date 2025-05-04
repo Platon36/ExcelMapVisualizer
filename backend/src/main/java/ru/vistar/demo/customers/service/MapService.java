@@ -92,4 +92,13 @@ public interface MapService {
      * @return the list of marker DTOs within the specified price range.
      */
     List<MarkerDTO> findMarkersByMapIdAndPriceRange(Long mapId, Double minPrice, Double maxPrice);
+
+    /**
+     * Add marker to the map.
+     *
+     * @param mapId the ID of the map.
+     * @param markerDTO the DTO of the marker.
+     * @return the created marker.
+     */
+    MarkerDTO addMarkerToMap(Long mapId, MarkerDTO markerDTO);
 }

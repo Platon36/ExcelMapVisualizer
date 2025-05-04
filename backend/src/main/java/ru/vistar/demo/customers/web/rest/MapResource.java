@@ -74,13 +74,27 @@ public class MapResource {
         log.debug("REST request to save Map : {}", mapDTO);
 
         if (mapDTO.getMapId() != null) {
-            throw new BadRequestAlertException("A new mapLink cannot already have an ID", ENTITY_NAME, "idexists");
+            throw new BadRequestAlertException("A new map cannot already have an ID", ENTITY_NAME, "idexists");
         }
         mapDTO = mapService.save(mapDTO);
-        return ResponseEntity.created(new URI("/api/map-links/" + mapDTO.getMapId()))
+        return ResponseEntity.created(new URI("/api/maps/" + mapDTO.getMapId()))
             .headers(HeaderUtil.createEntityCreationAlert(applicationName, true, ENTITY_NAME, mapDTO.getMapId().toString()))
             .body(mapDTO);
     }
+
+
+    @PostMapping("/{mapId}/markers")
+    public ResponseEntity<MarkerDTO> createMarker(
+        @PathVariable Long mapId,
+        @Valid @RequestBody MarkerDTO markerDTO
+    ) throws URISyntaxException {
+        log.debug("REST request to add Marker to Map {} : {}", mapId, markerDTO);
+        MarkerDTO created = mapService.addMarkerToMap(mapId, markerDTO);
+        return ResponseEntity
+            .created(new URI("/api/maps/" + mapId + "/markers/" + created.getId()))
+            .body(created);
+    }
+
 
     /**
      * {@code GET  /maps} : Get all maps.

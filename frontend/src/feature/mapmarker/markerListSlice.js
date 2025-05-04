@@ -15,9 +15,9 @@ export const fetchMarkers = createAsyncThunk(
 
 export const createMarker = createAsyncThunk(
   'markers/createMarker',
-  async (markerData, { rejectWithValue }) => {
+  async ({ mapId, markerData }, { rejectWithValue }) => {
     try {
-      return await MapMarkerAPI.createMarker(markerData);
+      return await MapMarkerAPI.createMarker(mapId, markerData);
     } catch (error) {
       return rejectWithValue(error.message);
     }

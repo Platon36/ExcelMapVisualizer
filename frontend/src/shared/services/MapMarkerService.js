@@ -20,9 +20,9 @@ const MapMaprkerAPI = {
       }
     },
 
-    async createMarker(markerData) {
+    async createMarker(mapId, markerData) {
       try {
-        const response = await client.post('/markers', markerData);
+        const response = await client.post(`/maps/${mapId}/markers`, markerData);
         return response.data;
       } catch (error) {
         console.error('Error creating marker:', error);

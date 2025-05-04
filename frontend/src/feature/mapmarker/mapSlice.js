@@ -41,11 +41,6 @@ const mapSlice = createSlice({
       error: null,
     },
     reducers: {
-      createNewMap: (state) => {
-        state.viewport = initialState.viewport;
-        state.mapId = null;
-        localStorage.removeItem('mapViewport');
-      },
       setViewport: (state, action) => {
         state.viewport = {
           ...state.viewport,
@@ -73,7 +68,7 @@ const mapSlice = createSlice({
           state.error = null;
         })
         .addCase(fetchMapData.fulfilled, (state, action) => {
-          state.mapId = action.payload.id ?? state.mapId;
+          state.mapId = action.payload.mapId ?? state.mapId;
           state.title = action.payload.title ?? state.title;
           state.status = 'succeeded';
           state.error = null;

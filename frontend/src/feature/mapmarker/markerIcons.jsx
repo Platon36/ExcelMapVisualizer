@@ -1,4 +1,5 @@
 export const markerIcons = {
+    default: '📍',
     icon_theatre: '🎭',
     icon_cafe: '☕',
     icon_restaurant: '🍷',
@@ -7,5 +8,4 @@ export const markerIcons = {
     icon_cinema: '📽️',
     icon_shop: '🛍️',
     icon_star: '⭐',
-    default: '📍',
   };

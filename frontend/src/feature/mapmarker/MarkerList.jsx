@@ -1,8 +1,9 @@
 //frontend\src\feature\mapmarker\MarkerList.jsx
 import React, {useState} from 'react';
 import { useSelector, useDispatch } from 'react-redux';
+import { useNavigate } from "react-router";
 import { selectMarker } from './mapSlice';
-import { deleteMarker, updateMarker } from './markerListSlice';
+import { deleteMarker, updateMarker, createMarker } from './markerListSlice';
 import './MarkerList.css';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import 'bootstrap/dist/js/bootstrap.bundle.min';
@@ -14,14 +15,16 @@ import { EditMarkerModal } from './EditMarkerModal';
 export const MarkerList = () => {
   const [editingMarker, setEditingMarker] = useState(null);
   const [showDeleteModal, setShowDeleteModal] = useState(false);
+  const [showAddModal, setShowAddModal] = useState(false);
   const [markerToDelete, setMarkerToDelete] = useState(null);
 
   const dispatch = useDispatch();
-  const { title } = useSelector((state) => state.map);
+  const { title, mapId } = useSelector((state) => state.map);
   const { items: markers } = useSelector((state) => state.markers);
   const selectedMarker = useSelector((state) => state.map.selectedMarker);
 
   const activeMarker = markers.find(m => m.id === selectedMarker);
+  const navigate = useNavigate();
 
   const handleDelete = (markerId) => {
     setMarkerToDelete(markerId);
@@ -58,9 +61,27 @@ export const MarkerList = () => {
     }
   };
 
+  const handleCreate = async (data) => {
+      try {
+        const created = await dispatch(createMarker({ mapId, markerData: data })).unwrap();
+        dispatch(selectMarker(created.id));
+        setShowAddModal(false);
+      } catch (error) {
+        console.error('Create failed:', error);
+      }
+  }
+
   return (
     <div className="marker-list__container">
-      <h2>{title}</h2>
+      <div className="marker-list__header">
+        <h2>{title}</h2>
+        <button className="btn btn-success btn-sm" onClick={() => setShowAddModal(true)}>
+          Add new marker 
+        </button>
+        <button className="btn btn-outline-info btn-sm" onClick={() => navigate(`/maps/${mapId}/links`)}>
+          MapLinks
+        </button>
+      </div>
       {markers.length === 0 ? (
         <div className="marker-list__empty-state"><i>No markers found</i></div>
       ) : (
@@ -93,8 +114,18 @@ export const MarkerList = () => {
           {editingMarker && (
             <EditMarkerModal
               marker={editingMarker}
+              mode="edit"
               onClose={() => setEditingMarker(null)}
               onSave={handleUpdate}
+            />
+          )}
+
+          {showAddModal && (
+            <EditMarkerModal
+              marker={{ mapId }}
+              mode="create"
+              onClose={() => setShowAddModal(false)}
+              onSave={handleCreate}
             />
           )}
 

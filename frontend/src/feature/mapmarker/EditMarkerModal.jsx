@@ -3,12 +3,24 @@ import './EditMarkerModal.css';
 import {markerIcons} from './markerIcons';
 
 
-export const EditMarkerModal = ({ marker, onClose, onSave }) => {
-    const [editingMarker, setEditingMarker] = React.useState(marker);
+export const EditMarkerModal = ({ marker, mode = 'edit', onClose, onSave }) => {
+    
+    const empty = {
+        type: '',
+        iconId: Object.keys(markerIcons)[0],
+        latitude: 0,
+        longitude: 0,
+        price: 0,
+        attributes: '',
+      };
+    
+    const [editingMarker, setEditingMarker] = React.useState(
+        mode === 'edit' ? marker : { ...empty, mapId: marker?.mapId }
+    );
 
     const handleSubmit = (e) => {
-    e.preventDefault();
-    onSave(editingMarker);
+        e.preventDefault();
+        onSave(editingMarker);
     };
 
     return (
@@ -16,7 +28,9 @@ export const EditMarkerModal = ({ marker, onClose, onSave }) => {
             <div className="modal-dialog">
               <div className="modal-content">
                 <div className="modal-header">
-                  <h5 className="modal-title">Update marker</h5>
+                  <h5 className="modal-title">
+                    {mode === 'edit' ? 'Update marker' : 'Add marker'}
+                  </h5>
                   <button 
                     type="button" 
                     className="btn-close" 
@@ -38,6 +52,7 @@ export const EditMarkerModal = ({ marker, onClose, onSave }) => {
                           value={editingMarker.type}
                           onChange={(e) => setEditingMarker({...editingMarker, type: e.target.value})}
                           placeholder="Select or type custom type"
+                          required
                         />
                         <datalist id="type-suggestions">
                           <option value="Cafe"/>
