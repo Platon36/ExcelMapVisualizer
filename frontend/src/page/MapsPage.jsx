@@ -1,41 +1,77 @@
-import React, { useState, useEffect } from "react";
-import MapServiceAPI from "../shared/services/MapsService";
-import { Link } from "react-router"; // Импортируем Link для создания ссылок
+import React, { useState, useEffect } from 'react';
+import { Link } from "react-router";
+import MapsAPI from '../shared/services/MapsService';
+import './MapsPage.css';
+import { CreateMapForm } from '../components/CreateMapForm';
 
-const MapsPage = () => {
+export default function MapsPage(props) {
     const [maps, setMaps] = useState([]);
-    const [loaded, setLoaded] = useState(false);
-    const [error, setError] = useState(false);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState(null);
+    const [showCreateForm, setShowCreateForm] = useState(false);
 
-    // Загружаем карты при монтировании компонента
     useEffect(() => {
-        MapServiceAPI.getAllMaps()
-            .then(res => {
-                setMaps(res.data);  // Сохраняем данные карт
-                setLoaded(true);
-                setError(false);
+        MapsAPI.getAllMaps()
+            .then(response => {
+                setMaps(response.data);
+                setLoading(false);
             })
             .catch(err => {
-                console.error("Ошибка при загрузке карт:", err);
-                setError(true);
+                setError(err.message);
+                setLoading(false);
             });
     }, []);
 
+    if (loading) return <div>Загрузка карт...</div>;
+    if (error) return <div>Ошибка: {error}</div>;
+
+    const handleMapCreated = (newMap) => {
+        setMaps([...maps, newMap]);
+        setShowCreateForm(false);
+    };
+
+
     return (
-        <div>
-            <h1>Список карт</h1>
-            {error && <p>Произошла ошибка при загрузке карт.</p>}
-            <ul>
+
+        <div className="maps-container">
+            <div className="maps-header">
+                <h2>Список карт</h2>
+                <button
+                    className="create-map-btn"
+                    onClick={() => setShowCreateForm(true)}
+                >
+                    + Новая карта
+                </button>
+            </div>
+
+            {showCreateForm && (
+                <CreateMapForm
+                    onClose={() => setShowCreateForm(false)}
+                    onCreate={handleMapCreated}
+                />
+            )}
+
+            <div className="maps-grid">
                 {maps.map(map => (
-                    <li key={map.mapId}>
-                        <Link to={`${map.mapId}/links`}>
-                            {map.title} (ID: {map.mapId})
-                        </Link>
-                    </li>
+                    <Link
+                        to={`/app/maps/${map.id}`}
+                        key={map.id}
+                        className="map-card"
+                    >
+                        <h3>{map.title}</h3>
+                      <p>Создано: {new Date(map.createdDate).toLocaleDateString('ru-RU', {
+                        year: 'numeric',
+                        month: 'long',
+                        day: 'numeric'
+                      })}</p>
+                      <p>Изменено: {new Date(map.modifiedDate).toLocaleDateString('ru-RU', {
+                        year: 'numeric',
+                        month: 'long',
+                        day: 'numeric'
+                      })}</p>
+                    </Link>
                 ))}
-            </ul>
+            </div>
         </div>
     );
-};
-
-export default MapsPage;
+}

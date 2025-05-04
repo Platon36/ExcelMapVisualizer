@@ -5,6 +5,10 @@ const MapServiceAPI = {
     getAllMaps: function () {
         return client.get("/maps")  // Проверь, что путь правильный
     },
+  createMap: function(mapData) {
+    return client.post("/maps", mapData);
+  }
+};
 
     // Получаем все ссылки по ID карты
     getLinksByMapId: function (id) {
