@@ -1,0 +1,62 @@
+    .marker-list__card {
+    background: rgba(106, 107, 196, 0.9);
+    border-radius: 8px;
+    padding: 0.8rem;
+    border: 1px solid #2a52be;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    }
+    
+    .marker-list__card:hover {
+    transform: translateY(-2px);
+    background: #00067a;
+    }
+    
+    .marker-list__card--active {
+    transform: scale(0.95) !important;
+    box-shadow: 1px 0 8px #74f6ff;
+    background: rgba(64, 2, 93, 0.9);
+    z-index: 1;
+    }
+    
+    .marker-list__header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+    }
+    
+    .marker-list__icon {
+    font-size: 1.5rem;
+    flex-shrink: 0;
+    }
+    
+    .marker-list__title {
+    font-size: 0.9rem;
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    }
+    
+    .marker-list__details {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.8rem;
+    color: #a0c8ff;
+    }
+    
+    .marker-list__detail-item {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    }
+    
+    .marker-list__price {
+    background: #1a4393;
+    padding: 0.2rem 0.5rem;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 0.75rem;
+    }
