@@ -1,0 +1,97 @@
+.mapLinkContainer {
+    font-family: Arial, sans-serif;
+    padding: 20px;
+}
+
+.mapLinkTitle {
+    font-size: 24px;
+    color: "white";
+    margin-bottom: 20px;
+}
+
+.mapLinkButton {
+    background-color: #007bff;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    cursor: pointer;
+    margin: 5px;
+    border-radius: 5px;
+    transition: background-color 0.3s ease;
+}
+
+.mapLinkButton:hover {
+    background-color: #0056b3;
+}
+
+.mapLinkList {
+    list-style: none;
+    padding: 0;
+}
+
+.mapLinkItem {
+    background-color: #f9f9f9;
+    margin: 10px 0;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.mapLinkItem p {
+    margin: 5px 0;
+    color: #555;
+}
+
+.mapLinkInput {
+    padding: 8px;
+    font-size: 14px;
+    border-radius: 5px;
+    border: 1px solid #ddd;
+    margin-right: 10px;
+}
+
+.mapLinkCheckbox {
+    margin-left: 10px;
+}
+
+.mapLinkForm {
+    margin: 20px 0;
+    background-color: #f2f2f2;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.mapLinkFormLabel {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: black;
+}
+
+.mapLinkFormInput {
+    width: 100%;
+    margin-bottom: 10px;
+}
+
+.mapLinkFormButton {
+    width: 100%;
+    padding: 12px;
+    font-size: 16px;
+    background-color: #007bff;
+    color: white;
+}
+
+.mapLinkCheckboxContainer {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.mapLinkCheckboxContainer label {
+    margin: 0;
+}
+
+.mapLinkCheckboxContainer input[type="checkbox"] {
+    margin: 0;
+}

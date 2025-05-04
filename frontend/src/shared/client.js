@@ -110,6 +110,8 @@ class AxiosInterceptor {
      */
 
     this.delete = this.axiosInstance.delete.bind(this.axiosInstance);
+
+    this.patch = this.axiosInstance.patch.bind(this.axiosInstance);
   }
 
   /**
