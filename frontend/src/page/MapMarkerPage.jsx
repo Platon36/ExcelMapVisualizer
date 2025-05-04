@@ -1,49 +1,62 @@
 //frontend\src\page\MapMarkerPage.jsx
 import React, { useEffect } from 'react';
 import { useParams } from 'react-router';
-import { useDispatch, useSelector } from 'react-redux';
+import { useDispatch, useSelector, shallowEqual } from 'react-redux';
 
 import { Map } from '../feature/mapmarker/Map';
 import { MarkerList } from '../feature/mapmarker/MarkerList';
 
 import { fetchMarkers } from '../feature/mapmarker/markerListSlice';
-import { setMapId, fetchMapData } from '../feature/mapmarker/mapSlice';
+import { fetchMapData } from '../feature/mapmarker/mapSlice';
 
 import './MapMarkerPage.css';
-
 
 export const MapMarkerPage = () => {
   const { mapId } = useParams();
   const dispatch = useDispatch();
-  const { status: mapStatus, error: mapError } = useSelector((state) => state.map);
-  const { status: markersStatus, error: markersError } = useSelector((state) => state.markers)
+
+  const { status: mapStatus, error: mapError } = useSelector(
+    (state) => state.map,
+    shallowEqual
+  );
+  const { status: markersStatus, error: markersError } = useSelector(
+    (state) => state.markers,
+    shallowEqual
+  );
   
   useEffect(() => {
-    if (!mapId) {
-      console.log("mapId is missing - skipping fetch");
-      return;
-    }
+    if (!mapId) return;
 
-    console.log("Fetching markers for mapId:", mapId);
-    dispatch(setMapId(mapId));
-    dispatch(fetchMapData(mapId));
-    dispatch(fetchMarkers(mapId))
-      .unwrap()
-      .then(data => console.log("Markers loaded:", data))
-      .catch(error => console.error("Error loading markers:", error));
-  }, [dispatch, mapId]);
+    const loadData = async () => {
+      try {
+        await Promise.all([
+          dispatch(fetchMapData(mapId)).unwrap(),
+          dispatch(fetchMarkers(mapId)).unwrap()
+        ]);
+      } catch (error) {
+        console.error("Data loading failed:", error);
+      }
+    };
 
-  if (mapStatus === 'loading' || markersStatus === 'loading') 
-    return <div>Loading...</div>;
+    loadData();
+
+    return () => {
+      dispatch(resetMapState());
+      dispatch(resetMarkersState());
+    };
+  }, [mapId]);
+
+  const isLoading = mapStatus === 'loading' || markersStatus === 'loading';
+  const error = mapError || markersError;
+
+  if (isLoading) return <div>Loading...</div>;
+  if (error) return <div>Error: {error}</div>;
+
   
-  if (mapError) return <div>Map Error: {mapError}</div>;
-  if (markersError) return <div>Markers Error: {markersError}</div>;
-
-  
-    return (
+  return (
       <div className="page-container">
         <MarkerList />
         <Map />
       </div>
-    );
+  );
 };

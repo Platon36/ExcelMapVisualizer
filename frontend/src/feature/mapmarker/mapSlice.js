@@ -14,46 +14,69 @@ export const fetchMapData = createAsyncThunk(
   }
 );
 
+// let saveTimeout;
+// const SAVE_DELAY = 1000;
+// const loadViewportFromStorage = () => {
+//   try {
+//     console.log("tried");
+//     const saved = localStorage.getItem('mapViewport');
+//     return saved ? JSON.parse(saved) : null;
+//   } catch (e) {
+//     console.error('Error loading viewport from storage:', e);
+//     return null;
+//   }
+// };
+
 const mapSlice = createSlice({
     name: 'map',
     initialState: {
       mapId: null,
       title: 'New Untitled Map',
-      viewport: {
-        center: [51.65,39.19],
-        zoom: 10,
+      viewport: /*loadViewportFromStorage() ||*/ {
+        center: [51.67,39.21],
+        zoom: 12,
       },
       selectedMarker: null,
       status: 'idle',
       error: null,
     },
     reducers: {
-      setMapData: (state, action) => {
-        state.mapId = action.payload.id;
-        state.title = action.payload.title;
-      },
-      setMapId: (state, action) => {
-        state.mapId = action.payload;
+      createNewMap: (state) => {
+        state.viewport = initialState.viewport;
+        state.mapId = null;
+        localStorage.removeItem('mapViewport');
       },
       setViewport: (state, action) => {
-        state.viewport = action.payload;
+        state.viewport = {
+          ...state.viewport,
+          ...action.payload
+        };
+        // clearTimeout(saveTimeout);
+        // saveTimeout = setTimeout(() => {
+        //   localStorage.setItem('mapViewport', JSON.stringify(state.viewport));
+        // }, SAVE_DELAY);
+      },
+      resetViewport: (state) => {
+        state.viewport = initialState.viewport;
       },
       selectMarker: (state, action) => {
         state.selectedMarker = action.payload;
       },
-      selectMarker: (state, action) => {
-        state.selectedMarker = action.payload;
+      resetMapState: (state) => {
+        return { ...initialState }; 
       },
     },
     extraReducers: (builder) => {
       builder
         .addCase(fetchMapData.pending, (state) => {
           state.status = 'loading';
+          state.error = null;
         })
         .addCase(fetchMapData.fulfilled, (state, action) => {
-          state.mapId = action.payload.id;
-          state.title = action.payload.title;
+          state.mapId = action.payload.id ?? state.mapId;
+          state.title = action.payload.title ?? state.title;
           state.status = 'succeeded';
+          state.error = null;
         })
         .addCase(fetchMapData.rejected, (state, action) => {
           state.status = 'failed';
@@ -64,5 +87,5 @@ const mapSlice = createSlice({
   });
 
 
-  export const { setMapId, setViewport, selectMarker } = mapSlice.actions;
+  export const { setViewport, resetViewport, selectMarker, resetMapState } = mapSlice.actions;
   export default mapSlice.reducer;

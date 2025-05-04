@@ -19,6 +19,36 @@ const MapMaprkerAPI = {
         return null;
       }
     },
+
+    async createMarker(markerData) {
+      try {
+        const response = await client.post('/markers', markerData);
+        return response.data;
+      } catch (error) {
+        console.error('Error creating marker:', error);
+        throw error;
+      }
+    },
+  
+    async updateMarker(id, markerData) {
+      try {
+        const response = await client.patch(`/markers/${id}`, markerData);
+        return response.data;
+      } catch (error) {
+        console.error('Error updating marker:', error);
+        throw error;
+      }
+    },
+  
+    async deleteMarker(id) {
+      try {
+        await client.delete(`/markers/${id}`);
+        return id;
+      } catch (error) {
+        console.error('Error deleting marker:', error);
+        throw error;
+      }
+    }
 };
 
 export default MapMaprkerAPI;

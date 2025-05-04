@@ -93,6 +93,12 @@ class AxiosInterceptor {
     this.post = this.axiosInstance.post.bind(this.axiosInstance);
 
     /**
+     * Makes a PATCH request.
+     * @type {import('axios').AxiosInstance['patch']}
+     */
+    this.patch = this.axiosInstance.patch.bind(this.axiosInstance);
+
+    /**
      * Makes a PUT request.
      * @type {import('axios').AxiosInstance['put']}
      */
@@ -149,19 +155,22 @@ class AxiosInterceptor {
       throw new Error("No refresh token available");
     }
 
-    // try {
+    try {
     const response = await this.axiosInstance.post("/auth/refreshToken", {
       refreshToken,
     });
+    if (response.status !== 200) {
+      throw new Error("Failed to refresh token");
+    }
     return response.data; // Expecting { accessToken: string, refreshToken: string }
 
-    // } catch(e) {
-    //   thr
-    // }
+    } catch(e) {
+      this.setAccessToken("");
+      this.setRefreshToken("");
+      throw new Error(`Token refresh failed: ${e.message}`);
+    }
 
-    // if (response.status !== 200) {
-    //   throw new Error("Failed to refresh token");
-    // }
+    
   }
 }
 

@@ -1,8 +1,7 @@
-/* Обязательные стили для корректного отображения карты */
-.leaflet-container {
+  .leaflet-container {
     height: 100%;
     width: 100%;
-    min-height: 400px; /* Минимальная высота на случай пустого контейнера */
+    min-height: 400px;
   }
   
   .leaflet-popup-content-wrapper {
