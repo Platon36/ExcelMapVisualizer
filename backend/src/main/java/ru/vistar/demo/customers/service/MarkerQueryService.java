@@ -8,12 +8,13 @@ import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import jakarta.persistence.criteria.Expression;
 import ru.vistar.demo.customers.domain.Marker;
+import ru.vistar.demo.customers.domain.Marker_;
 import ru.vistar.demo.customers.repository.MarkerRepository;
-import ru.vistar.demo.customers.service.mapper.MarkerMapper;
-import ru.vistar.demo.customers.domain.*;
 import ru.vistar.demo.customers.service.criteria.MarkerCriteria;
 import ru.vistar.demo.customers.service.dto.MarkerDTO;
+import ru.vistar.demo.customers.service.mapper.MarkerMapper;
 import tech.jhipster.service.QueryService;
 
 /**
@@ -73,7 +74,14 @@ public class MarkerQueryService extends QueryService<Marker> {
                 specification = specification.and(buildRangeSpecification(criteria.getPrice(), Marker_.price));
             }
             if (criteria.getAttributes() != null) {
-                specification = specification.and(buildStringSpecification(criteria.getAttributes(), Marker_.attributes));
+                if (criteria.getAttributes().getEquals() != null) {
+                    // Поиск точного совпадения атрибута
+                    specification = specification.and(attributeEquals(criteria.getAttributes().getEquals()));
+                }
+                if (criteria.getAttributes().getContains() != null) {
+                    // Поиск подстроки в атрибутах
+                    specification = specification.and(attributeContains(criteria.getAttributes().getContains()));
+                }
             }
             if (criteria.getIconId() != null) {
                 specification = specification.and(buildStringSpecification(criteria.getIconId(), Marker_.iconId));
@@ -86,5 +94,33 @@ public class MarkerQueryService extends QueryService<Marker> {
             }
         }
         return specification;
+    }
+    private Specification<Marker> attributeEquals(String value) {
+        return (root, query, cb) -> {
+                return cb.isTrue(
+                cb.function(
+                    "@>", 
+                    Boolean.class, 
+                    cb.function(
+                        "STRING_TO_ARRAY", 
+                        String[].class, 
+                        root.get(Marker_.attributes),
+                        cb.literal(",") // comma is the delimiter
+                    ),
+                    cb.function(
+                        "ARRAY", 
+                        String[].class, 
+                        cb.literal(value)
+                    )
+                )
+            );
+        };
+    }
+
+    private Specification<Marker> attributeContains(String value) {
+        return (root, query, cb) -> {
+            Expression<String> attributes = root.get(Marker_.attributes);
+            return cb.like(attributes, "%" + value + "%");
+        };
     }
 }

@@ -1,13 +1,22 @@
 package ru.vistar.demo.customers.domain;
 
 import java.io.Serializable;
-import java.time.LocalDateTime;
-import java.util.ArrayList;
-import java.util.List;
+import java.time.ZonedDateTime;
 
-import jakarta.persistence.*;
 import org.hibernate.annotations.Cache;
 import org.hibernate.annotations.CacheConcurrencyStrategy;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.PrePersist;
+import jakarta.persistence.PreUpdate;
+import jakarta.persistence.SequenceGenerator;
+import jakarta.persistence.Table;
 
 @Entity
 @Table(name = "marker")
@@ -43,10 +52,10 @@ public class Marker implements Serializable {
     private String iconId;
 
     @Column(name = "created_date", columnDefinition = "TIMESTAMP DEFAULT CURRENT_TIMESTAMP")
-    private LocalDateTime createdDate;
+    private ZonedDateTime createdDate;
 
     @Column(name = "modified_date")
-    private LocalDateTime modifiedDate;
+    private ZonedDateTime modifiedDate;
 
     public Long getId() {
         return id;
@@ -152,28 +161,28 @@ public class Marker implements Serializable {
         return this;
     }
 
-    public LocalDateTime getCreatedDate() {
+    public ZonedDateTime getCreatedDate() {
         return createdDate;
     }
 
-    public void setCreatedDate(LocalDateTime createdDate) {
+    public void setCreatedDate(ZonedDateTime createdDate) {
         this.createdDate = createdDate;
     }
 
-    public Marker createdDate(LocalDateTime createdDate) {
+    public Marker createdDate(ZonedDateTime createdDate) {
         this.setCreatedDate(createdDate);
         return this;
     }
 
-    public LocalDateTime getModifiedDate() {
+    public ZonedDateTime getModifiedDate() {
         return modifiedDate;
     }
 
-    public void setModifiedDate(LocalDateTime modifiedDate) {
+    public void setModifiedDate(ZonedDateTime modifiedDate) {
         this.modifiedDate = modifiedDate;
     }
 
-    public Marker modifiedDate(LocalDateTime modifiedDate) {
+    public Marker modifiedDate(ZonedDateTime modifiedDate) {
         this.setModifiedDate(modifiedDate);
         return this;
     }
@@ -213,12 +222,12 @@ public class Marker implements Serializable {
 
     @PrePersist
     public void onCreate() {
-        this.createdDate = LocalDateTime.now();
-        this.modifiedDate = LocalDateTime.now();
+        this.createdDate = ZonedDateTime.now();
+        this.modifiedDate = ZonedDateTime.now();
     }
 
     @PreUpdate
     public void onUpdate() {
-        this.modifiedDate = LocalDateTime.now();
+        this.modifiedDate = ZonedDateTime.now();
     }
 }

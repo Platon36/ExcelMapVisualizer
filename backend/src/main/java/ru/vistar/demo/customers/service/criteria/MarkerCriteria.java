@@ -3,10 +3,14 @@ package ru.vistar.demo.customers.service.criteria;
 import java.io.Serializable;
 import java.util.Objects;
 import java.util.Optional;
+
 import org.springdoc.core.annotations.ParameterObject;
-import java.time.LocalDateTime;
+
 import tech.jhipster.service.Criteria;
-import tech.jhipster.service.filter.*;
+import tech.jhipster.service.filter.DoubleFilter;
+import tech.jhipster.service.filter.LongFilter;
+import tech.jhipster.service.filter.StringFilter;
+import tech.jhipster.service.filter.ZonedDateTimeFilter;
 
 /**
  * Criteria class for the {@link ru.vistar.demo.customers.domain.Marker} entity. This class is used
@@ -19,13 +23,27 @@ public class MarkerCriteria implements Serializable, Criteria {
 
     private static final long serialVersionUID = 1L;
 
+    public class AttributesFilter extends StringFilter  {
+
+        public AttributesFilter() {}
+
+        public AttributesFilter(AttributesFilter filter) {
+            super(filter);
+        }
+
+        @Override
+        public AttributesFilter copy() {
+            return new AttributesFilter(this);
+        }
+    }
+
     private LongFilter id;
     private LongFilter mapId;
     private DoubleFilter latitude;
     private DoubleFilter longitude;
     private StringFilter type;
     private DoubleFilter price;
-    private StringFilter attributes;
+    private AttributesFilter attributes;
     private StringFilter iconId;
     private ZonedDateTimeFilter createdDate;
     private ZonedDateTimeFilter modifiedDate;
@@ -40,7 +58,7 @@ public class MarkerCriteria implements Serializable, Criteria {
         this.longitude = other.optionalLongitude().map(DoubleFilter::copy).orElse(null);
         this.type = other.optionalType().map(StringFilter::copy).orElse(null);
         this.price = other.optionalPrice().map(DoubleFilter::copy).orElse(null);
-        this.attributes = other.optionalAttributes().map(StringFilter::copy).orElse(null);
+        this.attributes = other.optionalAttributes().map(AttributesFilter::copy).orElse(null);
         this.iconId = other.optionalIconId().map(StringFilter::copy).orElse(null);
         this.createdDate = other.optionalCreatedDate().map(ZonedDateTimeFilter::copy).orElse(null);
         this.modifiedDate = other.optionalModifiedDate().map(ZonedDateTimeFilter::copy).orElse(null);
@@ -158,22 +176,22 @@ public class MarkerCriteria implements Serializable, Criteria {
         this.price = price;
     }
 
-    public StringFilter getAttributes() {
+    public AttributesFilter getAttributes() {
         return attributes;
     }
 
-    public Optional<StringFilter> optionalAttributes() {
+    public Optional<AttributesFilter> optionalAttributes() {
         return Optional.ofNullable(attributes);
     }
 
-    public StringFilter attributes() {
+    public AttributesFilter attributes() {
         if (attributes == null) {
-            setAttributes(new StringFilter());
+            setAttributes(new AttributesFilter());
         }
         return attributes;
     }
 
-    public void setAttributes(StringFilter attributes) {
+    public void setAttributes(AttributesFilter attributes) {
         this.attributes = attributes;
     }
 
