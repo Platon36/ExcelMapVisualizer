@@ -48,7 +48,22 @@ const MapMaprkerAPI = {
         console.error('Error deleting marker:', error);
         throw error;
       }
-    }
+    },
+
+    // async getFilteredMarkersForMap(mapId, type, min, max) {
+    //   try {
+    //     const params = {
+    //       type: type || undefined,
+    //       minPrice: min ? Number(min) : undefined,
+    //       maxPrice: max ? Number(max) : undefined
+    //     };
+    //     const response = await client.get(`/maps/${mapId}/markers`, { params });
+    //     return response.data;
+    //   } catch (error) {
+    //     console.error(`Error fetching markers for map ${mapId}:`, error);
+    //     throw error;
+    //   }
+    // },
 };
 
 export default MapMaprkerAPI;

@@ -1,22 +1,34 @@
 //frontend\src\feature\mapmarker\MarkerList.jsx
 import React from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { setViewport, selectMarker } from './mapSlice';
-
 import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet';
 import L from 'leaflet';
-
 import 'leaflet/dist/leaflet.css';
+import icon from '../../assets/marker-icon-blue.png';
+import iconGreen from '../../assets/marker-icon-green.png';
+import { setViewport, selectMarker } from './mapSlice';
+import {markerIcons} from '../../assets/markerIcons';
 import './Map.css';
 
 
 
-delete L.Icon.Default.prototype._getIconUrl;
-L.Icon.Default.mergeOptions({
-  iconRetinaUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-icon-2x.png',
-  iconUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-icon.png',
-  shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-shadow.png',
+const blueMarkerIcon = new L.Icon({
+  iconUrl: icon,
+  iconSize: [25, 41],
+  iconAnchor: [12, 41],
+  popupAnchor: [1, -34],
+  shadowSize: [41, 41]
 });
+
+const greenMarkerIcon = new L.Icon({
+  iconUrl: iconGreen,
+  iconSize: [25, 41],
+  iconAnchor: [12, 41],
+  popupAnchor: [1, -34],
+  shadowSize: [41, 41]
+});
+
+L.Marker.prototype.options.icon = blueMarkerIcon;
 
 export const Map = () => {
   const dispatch = useDispatch();
@@ -51,13 +63,18 @@ export const Map = () => {
         <Marker 
           key={marker.id} 
           position={[marker.latitude, marker.longitude]}
+          icon = {blueMarkerIcon}
           eventHandlers={{
             click: () => dispatch(selectMarker(marker.id)),
           }}
         >
           <Popup>
-            <h3>{marker.name}</h3>
-            <p>Coordinates: {marker.latitude.toFixed(4)}, {marker.longitude.toFixed(4)}</p>
+            <h3>{markerIcons[marker.iconId] || marker.default}
+              {marker.type}
+            </h3>
+            <p>
+              {marker.latitude.toFixed(4)}, {marker.longitude.toFixed(4)}
+            </p>
           </Popup>
         </Marker>
       ))}

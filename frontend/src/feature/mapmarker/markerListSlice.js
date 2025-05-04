@@ -47,6 +47,18 @@ export const deleteMarker = createAsyncThunk(
   }
 );
 
+
+// export const fetchMarkersFiltered = createAsyncThunk(
+//   'markers/fetchMarkers',
+//   async ({ mapId, type, min, max }, { rejectWithValue }) => {
+//     try {
+//       return await MapMarkerAPI.getFilteredMarkersForMap(mapId, type, min, max);
+//     } catch (error) {
+//       return rejectWithValue(error.message);
+//     }
+//   }
+// );
+
 const initialState = {
   items: [],
   fetchStatus: 'idle',

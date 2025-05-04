@@ -115,3 +115,25 @@
   background: #2a52be;
   border-radius: 3px;
 }
+
+.header-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.filters-container {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.filters-container .form-control {
+  min-width: 160px;
+  width: auto;
+}
+
+.btn-sm {
+  white-space: nowrap;
+}

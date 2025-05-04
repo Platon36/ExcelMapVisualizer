@@ -11,8 +11,11 @@ import { MarkerCard } from './MarkerCard';
 import { MarkerDetailsPanel } from './MarkerDetailsPanel';
 import { ConfirmDeleteModal } from './ConfirmDeleteModal';
 import { EditMarkerModal } from './EditMarkerModal';
+import { FiltersPanel } from './FiltersPanel';
 
 export const MarkerList = () => {
+  const [selectedType, setSelectedType] = useState('');
+  const [priceRange, setPriceRange] = useState({ min: '', max: '' });
   const [editingMarker, setEditingMarker] = useState(null);
   const [showDeleteModal, setShowDeleteModal] = useState(false);
   const [showAddModal, setShowAddModal] = useState(false);
@@ -74,12 +77,23 @@ export const MarkerList = () => {
     <div className="marker-list__container">
       <div className="marker-list__header">
         <h2>{title}</h2>
-        <button className="btn btn-success btn-sm" onClick={() => setShowAddModal(true)}>
-          Add new marker 
-        </button>
-        <button className="btn btn-outline-info btn-sm" onClick={() => navigate(`/app/maps/${mapId}/links`)}>
-          MapLinks
-        </button>
+
+        <div className="header-controls">
+          <button className="btn btn-success btn-sm" onClick={() => setShowAddModal(true)}>
+            Add new marker
+          </button>
+          <button className="btn btn-outline-info btn-sm" onClick={() => navigate(`/app/maps/${mapId}/links`)}>
+            MapLinks
+          </button>
+          <FiltersPanel
+            mapId={mapId}
+            selectedType={selectedType}
+            setSelectedType={setSelectedType}
+            priceRange={priceRange}
+            setPriceRange={setPriceRange}
+          />
+        </div>
+        
       </div>
       {markers.length === 0 ? (
         <div className="marker-list__empty-state"><i>No markers found</i></div>
