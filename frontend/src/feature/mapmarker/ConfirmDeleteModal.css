@@ -1,0 +1,16 @@
+    .confirm-delete-modal .modal-header {
+    border-bottom: 1px solid rgba(81, 173, 243, 0.3);
+    }
+
+    .confirm-delete-modal .modal-title {
+    color: #fff;
+    }
+
+    .confirm-delete-modal .modal-content {
+    background: #001a4a;
+    border: 1px solid #2a52be;
+    }
+
+    .confirm-delete-modal .btn-close {
+    filter: invert(1);
+    }
