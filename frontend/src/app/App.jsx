@@ -9,35 +9,36 @@ import HomePage from '../page/HomePage';
 import { ProtectedRoute } from '../shared/ProtectedRoute';
 import Logout from '../feature/Logout';
 
-const  App = () => {
-    return (
+const App = () => {
+  return (
     <BrowserRouter>
-        <div>
-          <ul className="nav nav-tabs">
-            <li className="nav-item">
-              <Link className="nav-link" to="/">Home</Link>
-            </li>
-            <li className="nav-item">
-              <Link className="nav-link" to="/app/maps">Maps</Link>
-            </li>
-            <li className="nav-item">
-              <Link className="nav-link" to="/logout">Logout</Link>
-            </li>
-          </ul>
-          <Routes>
-            <Route path="/login" element={<LoginPage />} />
-            <Route path="/app" element={<ProtectedRoute  />}>
-                <Route path="maps/:mapId" element={<MapMarkerPage />} />
-                <Route path="/app/maps/:mapId/links" element={<MapLinkPage />} />
-                <Route path="maps" element={<MapsPage />} />
-            </Route>
-            <Route path="/logout" element={<Logout />} />
-            <Route path="/" exact="true" element={<HomePage />} />
-            <Route path="*" element={<div>404... not found </div>} />
-          </Routes>
-        </div>
+      <div>
+        <ul className="nav nav-tabs">
+          <li className="nav-item">
+            <Link className="nav-link" to="/">Home</Link>
+          </li>
+          <li className="nav-item">
+            <Link className="nav-link" to="/app/maps">Maps</Link>
+          </li>
+          <li className="nav-item">
+            <Link className="nav-link" to="/logout">Logout</Link>
+          </li>
+        </ul>
+        <Routes>
+          <Route path="/login" element={<LoginPage />} />
+          <Route path="/app/links/:shortUrl" element={<MapMarkerPage />} />
+          <Route path="/app" element={<ProtectedRoute />}>
+            <Route path="maps/:mapId" element={<MapMarkerPage />} />
+            <Route path="/app/maps/:mapId/links" element={<MapLinkPage />} />
+            <Route path="maps" element={<MapsPage />} />
+          </Route>
+          <Route path="/logout" element={<Logout />} />
+          <Route path="/" exact="true" element={<HomePage />} />
+          <Route path="*" element={<div>404... not found </div>} />
+        </Routes>
+      </div>
     </BrowserRouter>
-    );
-  }
+  );
+}
 
 export default App;

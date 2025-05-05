@@ -14,7 +14,11 @@ const MapLinkServiceAPI = {
     patch: (id, data) => client.patch(`/map-links/id/${id}`, data),
 
     // Удалить
-    delete: (id) => client.delete(`/map-links/${id}`)
+    delete: (id) => client.delete(`/map-links/${id}`),
+
+
+    // 💡 Добавляем метод resolveShortUrl:
+    resolveShortUrl: (shortUrl) => client.get(`/map-links/url/${shortUrl}`)
 };
 
 export default MapLinkServiceAPI;

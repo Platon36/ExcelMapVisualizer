@@ -3,6 +3,7 @@ import { useParams } from "react-router";
 import MapServiceAPI from "../shared/services/MapsService";
 import MapLinkServiceAPI from "../shared/services/MapLinkService";
 import styles from './MapLinkPage.module.css';  // Импорт стилей
+import { Link } from "react-router";
 
 const MapLinkPage = () => {
     const { mapId } = useParams();
@@ -94,9 +95,9 @@ const MapLinkPage = () => {
         e.preventDefault();
         if (editingLink && editingLink.id) {
             const { id, shortUrl } = editingLink;
-            const updatedLink = {id, shortUrl};
+            const updatedLink = { id, shortUrl };
             console.log(updatedLink);
-            
+
             MapLinkServiceAPI.patch(id, updatedLink)
                 .then((res) => {
                     setEditingLink(null);
@@ -178,6 +179,17 @@ const MapLinkPage = () => {
                         <p><strong>Публична:</strong> {link.isPublic ? "Да" : "Нет"}</p>
                         <p><strong>Создана:</strong> {link.createdAt}</p>
                         <p><strong>Изменена:</strong> {link.modifiedDate}</p>
+
+                        <p>
+                            <strong>Полная ссылка:</strong>{' '}
+                            <Link
+                                to={`/app/links/${link.shortUrl}`}
+                                state={{ mapId: link.mapId }}
+                            >
+                                {`${window.location.origin}/app/links/${link.shortUrl}`}
+                            </Link>
+                        </p>
+
                         <button onClick={() => deleteLink(link.id)} className={styles.mapLinkButton}>Удалить</button>
                         <button onClick={() => togglePublic(link)} className={styles.mapLinkButton}>
                             Сделать {link.isPublic ? "приватной" : "публичной"}
