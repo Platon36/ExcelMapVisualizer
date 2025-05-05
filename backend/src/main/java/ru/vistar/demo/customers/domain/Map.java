@@ -51,6 +51,14 @@ public class Map implements Serializable {
     @Column(name = "modified_date")
     private LocalDateTime modifiedDate;
 
+    @OneToMany(
+        mappedBy = "map",
+        cascade = CascadeType.ALL,
+        orphanRemoval = true
+    )
+    private List<MapLink> mapLinks = new ArrayList<>();
+
+
 
     public Long getMapId() {
         return mapId;
