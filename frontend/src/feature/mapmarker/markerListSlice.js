@@ -48,16 +48,16 @@ export const deleteMarker = createAsyncThunk(
 );
 
 
-// export const fetchMarkersFiltered = createAsyncThunk(
-//   'markers/fetchMarkers',
-//   async ({ mapId, type, min, max }, { rejectWithValue }) => {
-//     try {
-//       return await MapMarkerAPI.getFilteredMarkersForMap(mapId, type, min, max);
-//     } catch (error) {
-//       return rejectWithValue(error.message);
-//     }
-//   }
-// );
+export const fetchMarkersFiltered = createAsyncThunk(
+  'markers/fetchMarkersFiltered',
+  async ({ mapId, filters }, { rejectWithValue }) => {
+    try {
+      return await MapMarkerAPI.getFilteredMarkersForMap(mapId, filters);
+    } catch (error) {
+      return rejectWithValue(error.message);
+    }
+  }
+);
 
 const initialState = {
   items: [],
@@ -126,7 +126,20 @@ const markersSlice = createSlice({
       .addCase(deleteMarker.rejected, (state, action) => {
         state.deleteStatus = 'failed';
         state.error = action.payload;
+      })
+    // Fetch Filtered Markers
+      .addCase(fetchMarkersFiltered.pending, (state) => {
+        state.fetchStatus = 'loading';
+      })
+      .addCase(fetchMarkersFiltered.fulfilled, (state, action) => {
+        state.items = action.payload;
+        state.fetchStatus = 'succeeded';
+      })
+      .addCase(fetchMarkersFiltered.rejected, (state, action) => {
+        state.fetchStatus = 'failed';
+        state.error = action.payload;
       });
+
   },
 });
 

@@ -50,20 +50,28 @@ const MapMaprkerAPI = {
       }
     },
 
-    // async getFilteredMarkersForMap(mapId, type, min, max) {
-    //   try {
-    //     const params = {
-    //       type: type || undefined,
-    //       minPrice: min ? Number(min) : undefined,
-    //       maxPrice: max ? Number(max) : undefined
-    //     };
-    //     const response = await client.get(`/maps/${mapId}/markers`, { params });
-    //     return response.data;
-    //   } catch (error) {
-    //     console.error(`Error fetching markers for map ${mapId}:`, error);
-    //     throw error;
-    //   }
-    // },
+    async getFilteredMarkersForMap(mapId, filters) {
+      try {
+        const params = {
+          type: filters.type,
+          minPrice: filters.min,
+          maxPrice: filters.max,
+          iconId: filters.iconId,
+          minLat: filters.minLat,
+          maxLat: filters.maxLat,
+          minLng: filters.minLng,
+          maxLng: filters.maxLng,
+          attributes: filters.attributes,
+          mapId: mapId
+        };
+        console.log('Sending params:', params);
+        const response = await client.get(`/markers`, { params });
+        return response.data;
+      } catch (error) {
+        console.error('Error fetching filtered markers:', error);
+        throw error;
+      }
+    },
 };
 
 export default MapMaprkerAPI;

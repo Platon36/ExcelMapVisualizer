@@ -8,7 +8,6 @@ import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import jakarta.persistence.criteria.Expression;
 import ru.vistar.demo.customers.domain.Marker;
 import ru.vistar.demo.customers.domain.Marker_;
 import ru.vistar.demo.customers.repository.MarkerRepository;
@@ -118,9 +117,6 @@ public class MarkerQueryService extends QueryService<Marker> {
     }
 
     private Specification<Marker> attributeContains(String value) {
-        return (root, query, cb) -> {
-            Expression<String> attributes = root.get(Marker_.attributes);
-            return cb.like(attributes, "%" + value + "%");
-        };
+        return (root, query, cb) -> cb.like(root.get(Marker_.attributes), "%" + value + "%");
     }
 }
