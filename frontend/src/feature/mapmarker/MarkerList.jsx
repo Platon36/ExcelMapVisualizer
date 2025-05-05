@@ -142,16 +142,16 @@ export const MarkerList = () => {
             />
           )}
 
-          {showAddModal && (
+        </>
+        )}
+
+      {showAddModal && (
             <EditMarkerModal
               marker={{ mapId }}
               mode="create"
               onClose={() => setShowAddModal(false)}
               onSave={handleCreate}
-            />
-          )}
-
-        </>
+        />
       )}
     </div>
   );
