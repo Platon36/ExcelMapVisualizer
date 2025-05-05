@@ -184,7 +184,6 @@ const MapLinkPage = () => {
                             <strong>Полная ссылка:</strong>{' '}
                             <Link
                                 to={`/app/links/${link.shortUrl}`}
-                                state={{ mapId: link.mapId }}
                             >
                                 {`${window.location.origin}/app/links/${link.shortUrl}`}
                             </Link>
