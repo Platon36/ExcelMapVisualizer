@@ -1,19 +1,17 @@
 package ru.vistar.demo.customers.domain;
 
+import java.time.ZonedDateTime;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import org.junit.jupiter.api.Test;
 
-import java.time.LocalDateTime;
-
-import static org.junit.jupiter.api.Assertions.*;
-
-class MarkerTest{
+class MarkerTests{
     private Map createStubMap(Long id) {
         Map map = new Map();
         map.setMapId(id);
         map.setTitle("Test Map");
         map.setPublic(true);
-        map.setCreatedDate(LocalDateTime.now());
-        map.setModifiedDate(LocalDateTime.now());
         return map;
     }
 
@@ -29,8 +27,6 @@ class MarkerTest{
         marker.setPrice(99.99);
         marker.setAttributes("{\"color\":\"red\"}");
         marker.setIconId("icon-123");
-        marker.setCreatedDate(LocalDateTime.of(2023, 1, 1, 12, 0));
-        marker.setModifiedDate(LocalDateTime.of(2024, 1, 1, 12, 0));
         marker.setMap(map);
 
         assertEquals(1L, marker.getId());
@@ -40,8 +36,6 @@ class MarkerTest{
         assertEquals(99.99, marker.getPrice());
         assertEquals("{\"color\":\"red\"}", marker.getAttributes());
         assertEquals("icon-123", marker.getIconId());
-        assertEquals(LocalDateTime.of(2023, 1, 1, 12, 0), marker.getCreatedDate());
-        assertEquals(LocalDateTime.of(2024, 1, 1, 12, 0), marker.getModifiedDate());
         assertEquals(map, marker.getMap());
     }
 
@@ -49,7 +43,7 @@ class MarkerTest{
     void testFieldsMethods() {
         Marker marker = new Marker();
         Map map = createStubMap(1L);
-        LocalDateTime now = LocalDateTime.now();
+        ZonedDateTime now = ZonedDateTime.now();
 
         marker.id(2L)
               .latitude(12.34)
@@ -132,9 +126,6 @@ class MarkerTest{
         Marker marker = new Marker();
         Map map = createStubMap(1L);
 
-        LocalDateTime createdDate = LocalDateTime.of(2025, 1, 31, 12, 05);
-        LocalDateTime modifiedDate = LocalDateTime.of(2025, 1, 31, 12, 15);
-
 
         marker.id(1L)
               .latitude(10.0)
@@ -142,8 +133,6 @@ class MarkerTest{
               .type("park")
               .price(100.0)
               .iconId("icon_2")
-              .createdDate(createdDate)
-              .modifiedDate(modifiedDate)
               .map(map);
 
         String expectedResult = "Marker{"
@@ -154,8 +143,6 @@ class MarkerTest{
                 + ", price=100.0"
                 + ", attributes='null'"
                 + ", iconId='icon_2\'"
-                + ", createdDate=" + createdDate
-                + ", modifiedDate=" + modifiedDate
                 + ", map=" + map
                 + '}';
 

@@ -25,6 +25,17 @@ export const MarkerList = () => {
   const { title, mapId } = useSelector((state) => state.map);
   const { items: markers } = useSelector((state) => state.markers);
   const selectedMarker = useSelector((state) => state.map.selectedMarker);
+  const [filters, setFilters] = useState({
+    type: '',
+    min: null,
+    max: null,
+    iconId: null,
+    minLat: null,
+    maxLat: null,
+    minLng: null,
+    maxLng: null,
+    attributes: ''
+  });
 
   const activeMarker = markers.find(m => m.id === selectedMarker);
 
@@ -87,10 +98,8 @@ export const MarkerList = () => {
           </button>
           <FiltersPanel
             mapId={mapId}
-            selectedType={selectedType}
-            setSelectedType={setSelectedType}
-            priceRange={priceRange}
-            setPriceRange={setPriceRange}
+            filters={filters}
+            setFilters={setFilters}
           />
         </div>
         
@@ -133,16 +142,16 @@ export const MarkerList = () => {
             />
           )}
 
-          {showAddModal && (
+        </>
+        )}
+
+      {showAddModal && (
             <EditMarkerModal
               marker={{ mapId }}
               mode="create"
               onClose={() => setShowAddModal(false)}
               onSave={handleCreate}
-            />
-          )}
-
-        </>
+        />
       )}
     </div>
   );

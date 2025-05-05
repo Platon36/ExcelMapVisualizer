@@ -1,7 +1,7 @@
 package ru.vistar.demo.customers.service.dto;
 
 import java.io.Serializable;
-import java.time.LocalDateTime;
+import java.time.ZonedDateTime;
 import java.util.Objects;
 
 public class MarkerDTO implements Serializable {
@@ -13,8 +13,8 @@ public class MarkerDTO implements Serializable {
     private Double price;
     private String attributes;
     private String iconId;
-    private LocalDateTime createdDate;
-    private LocalDateTime modifiedDate;
+    private ZonedDateTime createdDate;
+    private ZonedDateTime modifiedDate;
 
     public Long getId() {
         return id;
@@ -72,19 +72,19 @@ public class MarkerDTO implements Serializable {
         this.attributes = attributes;
     }
 
-    public LocalDateTime getCreatedDate() {
+    public ZonedDateTime getCreatedDate() {
         return createdDate;
     }
 
-    public void setCreatedDate(LocalDateTime createdDate) {
+    public void setCreatedDate(ZonedDateTime createdDate) {
         this.createdDate = createdDate;
     }
 
-    public LocalDateTime getModifiedDate() {
+    public ZonedDateTime getModifiedDate() {
         return modifiedDate;
     }
 
-    public void setModifiedDate(LocalDateTime modifiedDate) {
+    public void setModifiedDate(ZonedDateTime modifiedDate) {
         this.modifiedDate = modifiedDate;
     }
 
